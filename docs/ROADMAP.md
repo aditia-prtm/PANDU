@@ -16,15 +16,15 @@ Build in this order. Each phase must work end to end before starting the next.
 Tick items as they are completed.
 
 ## Phase 0 — Setup
-- [ ] Create Next.js (App Router, TypeScript, Tailwind) project and install shadcn/ui
+- [x] Create Next.js (App Router, TypeScript, Tailwind) project and install shadcn/ui
 - [ ] Create Supabase project; run `db/schema.sql`
 - [ ] Configure env vars (see `docs/ARCHITECTURE.md`)
-- [ ] Supabase clients: `client.ts`, `server.ts`, `admin.ts`
+- [x] Supabase clients: `client.ts`, `server.ts`, `admin.ts`
 - [ ] Make own account admin (`update profiles set role = 'admin' ...`)
 
 ## Phase 1 — Auth and profile
-- [ ] Login/signup page, session middleware, protected route groups
-- [ ] Profile page with Zod validation
+- [x] Login/signup page, session middleware, protected route groups
+- [x] Profile page with Zod validation
 - [ ] Verify RLS: user A cannot read user B's profile
 
 ## Phase 2 — Scholarship catalog (manual data)
