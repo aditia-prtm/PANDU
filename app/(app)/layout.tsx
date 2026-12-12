@@ -42,11 +42,25 @@ async function AppShell({ children }: { children: React.ReactNode }) {
                 Dasbor
               </Link>
               <Link
+                href="/scholarships"
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Beasiswa
+              </Link>
+              <Link
                 href="/profile"
                 className="text-muted-foreground transition-colors hover:text-foreground"
               >
                 Profil
               </Link>
+              {profile?.role === "admin" && (
+                <Link
+                  href="/admin/scholarships"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Admin
+                </Link>
+              )}
             </nav>
           </div>
 

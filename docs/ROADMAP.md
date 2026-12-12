@@ -28,10 +28,10 @@ Tick items as they are completed.
 - [ ] Verify RLS: user A cannot read user B's profile
 
 ## Phase 2 — Scholarship catalog (manual data)
-- [ ] Admin CRUD for scholarships with structured `syarat` form
+- [x] Admin CRUD for scholarships with structured `syarat` form
 - [ ] Seed 20–30 real scholarships (with source URLs and verified dates)
-- [ ] Public list + detail pages (only `published`)
-- [ ] Embedding generation on create/update
+- [x] Public list + detail pages (only `published`)
+- [ ] Embedding generation on create/update (skipped in MVP)
 
 ## Phase 3 — Document vault
 - [ ] Upload to private bucket under `{user_id}/`
