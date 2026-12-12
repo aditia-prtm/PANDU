@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  FileText,
   GraduationCap,
   Home,
   LogOut,
@@ -25,6 +26,7 @@ export function AppNav({ displayName, isAdmin, signOutAction }: AppNavProps) {
   const navItems = [
     { href: "/dashboard", label: "Dasbor", icon: Home },
     { href: "/scholarships", label: "Beasiswa", icon: GraduationCap },
+    { href: "/documents", label: "Berkas", icon: FileText },
     { href: "/profile", label: "Profil", icon: User },
     ...(isAdmin
       ? [{ href: "/admin/scholarships", label: "Admin", icon: ShieldCheck }]

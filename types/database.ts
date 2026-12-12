@@ -9,7 +9,19 @@ export type DocType =
   | "sktm"
   | "lainnya";
 
+export type VerifyStatus = "belum" | "valid" | "tidak_valid";
+
 export type ScholarshipStatus = "pending_review" | "published" | "expired";
+
+export interface DocumentItem {
+  id: string;
+  user_id: string;
+  jenis: DocType;
+  storage_path: string;
+  hasil_ocr: string | null;
+  status_verifikasi: VerifyStatus;
+  created_at: string;
+}
 
 export interface ScholarshipSyarat {
   min_ipk?: number;

@@ -34,9 +34,9 @@ Tick items as they are completed.
 - [ ] Embedding generation on create/update (skipped in MVP)
 
 ## Phase 3 — Document vault
-- [ ] Upload to private bucket under `{user_id}/`
-- [ ] Document list, delete, signed URLs
-- [ ] OCR + `status_verifikasi` (background job)
+- [x] Upload to private bucket under `{user_id}/`
+- [x] Document list, delete, signed URLs
+- [x] OCR + `status_verifikasi` (background job)
 
 ## Phase 4 — Matching
 - [ ] SQL function `match_scholarships` + vector index

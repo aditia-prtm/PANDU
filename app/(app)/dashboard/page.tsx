@@ -240,17 +240,17 @@ async function DashboardContent() {
             </span>
           </Link>
 
-          <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed bg-muted/40 p-4 text-center opacity-80">
-            <span className="flex size-11 items-center justify-center rounded-2xl bg-background text-muted-foreground">
+          <Link
+            href="/documents"
+            className="group flex flex-col items-center justify-center gap-2.5 rounded-2xl border bg-card p-4 text-center shadow-2xs transition-all hover:border-orange-300 hover:shadow-sm"
+          >
+            <span className="flex size-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-700 transition-transform group-hover:scale-105">
               <FileText className="size-5" />
             </span>
-            <div className="space-y-0.5">
-              <p className="text-xs font-semibold sm:text-sm">Brankas Berkas</p>
-              <Badge variant="secondary" className="text-[10px]">
-                Tahap 3
-              </Badge>
-            </div>
-          </div>
+            <span className="text-xs font-semibold sm:text-sm">
+              Brankas Berkas
+            </span>
+          </Link>
 
           <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed bg-muted/40 p-4 text-center opacity-80">
             <span className="flex size-11 items-center justify-center rounded-2xl bg-background text-muted-foreground">
