@@ -1,0 +1,131 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  GraduationCap,
+  Home,
+  LogOut,
+  ShieldCheck,
+  User,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+
+interface AppNavProps {
+  displayName: string;
+  isAdmin: boolean;
+  signOutAction: () => Promise<void>;
+}
+
+export function AppNav({ displayName, isAdmin, signOutAction }: AppNavProps) {
+  const pathname = usePathname();
+
+  const navItems = [
+    { href: "/dashboard", label: "Dasbor", icon: Home },
+    { href: "/scholarships", label: "Beasiswa", icon: GraduationCap },
+    { href: "/profile", label: "Profil", icon: User },
+    ...(isAdmin
+      ? [{ href: "/admin/scholarships", label: "Admin", icon: ShieldCheck }]
+      : []),
+  ];
+
+  const initial = displayName.trim().charAt(0).toUpperCase() || "P";
+
+  return (
+    <>
+      {/* Top Bar (Desktop full nav, Mobile compact header) */}
+      <header className="sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4">
+          <div className="flex items-center gap-8">
+            <Link
+              href="/dashboard"
+              className="flex items-center gap-2.5 text-lg font-bold tracking-tight"
+            >
+              <span className="flex size-8 items-center justify-center rounded-xl bg-orange-500 text-sm font-bold text-white shadow-xs">
+                P
+              </span>
+              <span>Pandu</span>
+            </Link>
+
+            <nav className="hidden items-center gap-1 md:flex">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const active =
+                  pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={cn(
+                      "flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
+                      active
+                        ? "bg-zinc-900 text-white"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    )}
+                  >
+                    <Icon className="size-4" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <div className="hidden items-center gap-2.5 sm:flex">
+              <div className="flex size-8 items-center justify-center rounded-full bg-orange-100 text-xs font-semibold text-orange-700">
+                {initial}
+              </div>
+              <span className="max-w-[160px] truncate text-sm font-medium">
+                {displayName}
+              </span>
+              {isAdmin && <Badge variant="secondary">Admin</Badge>}
+            </div>
+
+            <form action={signOutAction}>
+              <Button
+                type="submit"
+                variant="outline"
+                size="sm"
+                className="rounded-full"
+              >
+                <LogOut className="size-3.5" />
+                <span className="hidden sm:inline">Keluar</span>
+              </Button>
+            </form>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Floating Pill Bottom Navigation */}
+      <nav
+        aria-label="Navigasi utama"
+        className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full border border-border/80 bg-white/95 p-1.5 shadow-xl backdrop-blur-md md:hidden"
+      >
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const active =
+            pathname === item.href || pathname.startsWith(`${item.href}/`);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "flex min-w-[68px] flex-col items-center justify-center gap-0.5 rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors",
+                active
+                  ? "bg-orange-50 text-orange-600"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <Icon className="size-4" />
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+    </>
+  );
+}

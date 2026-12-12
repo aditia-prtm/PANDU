@@ -20,12 +20,18 @@ async function LoginContent({ searchParams }: LoginPageProps) {
 
 export default function LoginPage({ searchParams }: LoginPageProps) {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-muted/30 px-4 py-12">
-      <div className="mb-6 text-center">
-        <Link href="/" className="text-2xl font-bold tracking-tight">
-          Pandu
+    <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-orange-50/70 via-background to-background px-4 py-12">
+      <div className="mb-6 flex flex-col items-center text-center">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 text-2xl font-bold tracking-tight"
+        >
+          <span className="flex size-9 items-center justify-center rounded-xl bg-orange-500 text-base font-bold text-white shadow-xs">
+            P
+          </span>
+          <span>Pandu</span>
         </Link>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="mt-1.5 text-sm text-muted-foreground">
           Asisten Beasiswa Cerdas
         </p>
       </div>

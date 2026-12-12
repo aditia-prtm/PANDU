@@ -2,19 +2,13 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { ExternalLink, ArrowLeft } from "lucide-react";
+import { ArrowLeft, Calendar, CheckCircle2, ExternalLink } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { formatTanggal, normalizeSyarat } from "@/lib/format";
 import { DOC_TYPE_LABELS } from "@/lib/validators/scholarship";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 
 interface ScholarshipDetailPageProps {
   params: Promise<{ id: string }>;
@@ -41,41 +35,64 @@ async function ScholarshipDetail({ params }: ScholarshipDetailPageProps) {
   const syarat = normalizeSyarat(scholarship.syarat);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <Link
         href="/scholarships"
-        className={buttonVariants({ variant: "ghost", size: "sm" })}
+        className={buttonVariants({
+          variant: "ghost",
+          size: "sm",
+          className: "rounded-full",
+        })}
       >
         <ArrowLeft className="size-4" />
         Kembali ke Katalog
       </Link>
 
-      <Card>
-        <CardHeader className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">
-              Deadline: {formatTanggal(scholarship.deadline)}
-            </Badge>
-            {scholarship.terakhir_diverifikasi && (
-              <Badge variant="outline">
-                Diverifikasi:{" "}
-                {formatTanggal(scholarship.terakhir_diverifikasi)}
-              </Badge>
-            )}
-          </div>
-          <CardTitle className="text-2xl sm:text-3xl">
-            {scholarship.nama}
-          </CardTitle>
-          <CardDescription className="text-base">
-            Penyelenggara: {scholarship.penyelenggara}
-          </CardDescription>
-        </CardHeader>
+      {/* Warm Header Card */}
+      <section className="rounded-3xl bg-gradient-to-br from-[#FFBE78]/75 via-[#FFD6AC]/70 to-orange-50 p-5 sm:p-7">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-3 py-1 text-xs font-medium text-white">
+            <Calendar className="size-3.5" />
+            Deadline: {formatTanggal(scholarship.deadline)}
+          </span>
+          {scholarship.terakhir_diverifikasi && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1 text-xs font-medium text-zinc-800">
+              <CheckCircle2 className="size-3.5 text-emerald-600" />
+              Diverifikasi {formatTanggal(scholarship.terakhir_diverifikasi)}
+            </span>
+          )}
+        </div>
 
-        <CardContent className="space-y-6">
+        <h1 className="mt-4 text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+          {scholarship.nama}
+        </h1>
+        <p className="mt-1 text-sm font-medium text-zinc-800/85 sm:text-base">
+          Penyelenggara: {scholarship.penyelenggara}
+        </p>
+
+        {scholarship.sumber_url && (
+          <div className="mt-5">
+            <a
+              href={scholarship.sumber_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({
+                className: "rounded-full bg-zinc-900 text-white hover:bg-zinc-800",
+              })}
+            >
+              Buka Sumber Resmi
+              <ExternalLink className="size-4" />
+            </a>
+          </div>
+        )}
+      </section>
+
+      <Card className="rounded-2xl">
+        <CardContent className="space-y-6 pt-6">
           {scholarship.deskripsi && (
             <div className="space-y-1.5">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                Deskripsi
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Deskripsi Program
               </h2>
               <p className="whitespace-pre-line text-sm leading-relaxed">
                 {scholarship.deskripsi}
@@ -84,36 +101,38 @@ async function ScholarshipDetail({ params }: ScholarshipDetailPageProps) {
           )}
 
           <div className="space-y-3">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Syarat Terstruktur
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-lg border p-3 text-sm">
-                <p className="text-muted-foreground">Minimal IPK</p>
-                <p className="mt-0.5 font-medium">
+              <div className="rounded-xl border bg-muted/30 p-3.5 text-sm">
+                <p className="text-xs text-muted-foreground">Minimal IPK</p>
+                <p className="mt-1 font-semibold">
                   {syarat.min_ipk !== undefined
                     ? syarat.min_ipk.toFixed(2)
                     : "Tidak dibatasi"}
                 </p>
               </div>
-              <div className="rounded-lg border p-3 text-sm">
-                <p className="text-muted-foreground">Maksimal Semester</p>
-                <p className="mt-0.5 font-medium">
+              <div className="rounded-xl border bg-muted/30 p-3.5 text-sm">
+                <p className="text-xs text-muted-foreground">
+                  Maksimal Semester
+                </p>
+                <p className="mt-1 font-semibold">
                   {syarat.max_semester !== undefined
                     ? `Semester ${syarat.max_semester}`
                     : "Tidak dibatasi"}
                 </p>
               </div>
-              <div className="rounded-lg border p-3 text-sm sm:col-span-2">
-                <p className="text-muted-foreground">Daerah Sasaran</p>
-                <p className="mt-0.5 font-medium">
+              <div className="rounded-xl border bg-muted/30 p-3.5 text-sm sm:col-span-2">
+                <p className="text-xs text-muted-foreground">Daerah Sasaran</p>
+                <p className="mt-1 font-semibold">
                   {syarat.daerah && syarat.daerah.length > 0
                     ? syarat.daerah.join(", ")
                     : "Terbuka untuk seluruh Indonesia"}
                 </p>
               </div>
-              <div className="rounded-lg border p-3 text-sm sm:col-span-2">
-                <p className="text-muted-foreground">Berkas Wajib</p>
+              <div className="rounded-xl border bg-muted/30 p-3.5 text-sm sm:col-span-2">
+                <p className="text-xs text-muted-foreground">Berkas Wajib</p>
                 {syarat.berkas && syarat.berkas.length > 0 ? (
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {syarat.berkas.map((doc) => (
@@ -123,27 +142,13 @@ async function ScholarshipDetail({ params }: ScholarshipDetailPageProps) {
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-0.5 font-medium">
+                  <p className="mt-1 font-semibold">
                     Lihat informasi lengkap di situs resmi
                   </p>
                 )}
               </div>
             </div>
           </div>
-
-          {scholarship.sumber_url && (
-            <div className="pt-2">
-              <a
-                href={scholarship.sumber_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonVariants()}
-              >
-                Buka Sumber Resmi
-                <ExternalLink className="size-4" />
-              </a>
-            </div>
-          )}
         </CardContent>
       </Card>
     </div>
