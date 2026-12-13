@@ -2,10 +2,11 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { ArrowRight, Bell, CalendarClock } from "lucide-react";
+import { ArrowRight, CalendarClock } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { formatTanggal, getWibDateWindow } from "@/lib/format";
 import type { Reminder } from "@/types/database";
+import { PageHeader } from "@/components/page-header";
 import { PanduMascot } from "@/components/pandu-mascot";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -158,23 +159,12 @@ async function NotificationsContent() {
 
 export default function NotificationsPage() {
   return (
-    <div className="space-y-6">
-      <section className="rounded-3xl border border-[#8FB4E3]/25 bg-gradient-to-br from-[#16294A] via-[#122340] to-[#0C1B33] p-5 sm:p-7">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#EEF1F6] sm:text-3xl">
-              Notifikasi & Pengingat
-            </h1>
-            <p className="mt-1 text-sm text-[#8793A8]">
-              Pengingat otomatis H-7, H-3, dan H-1 untuk setiap pengajuan
-              beasiswa yang belum dikirim.
-            </p>
-          </div>
-          <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-[#8FB4E3] text-[#0C1B33] sm:flex">
-            <Bell className="size-5" />
-          </span>
-        </div>
-      </section>
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="Jadwal & Pengingat"
+        title="Notifikasi & Pengingat"
+        description="Pengingat otomatis H-7, H-3, dan H-1 untuk setiap pengajuan beasiswa yang belum dikirim."
+      />
 
       <Suspense
         fallback={

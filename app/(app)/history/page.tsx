@@ -1,11 +1,10 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { History } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import { PageHeader } from "@/components/page-header";
 import { PanduMascot } from "@/components/pandu-mascot";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 
 const ACTION_LABELS: Record<string, string> = {
   action_created: "Agen Membuat Aksi",
@@ -96,32 +95,35 @@ async function HistoryContent() {
         </p>
       )}
 
-      {rows.map((log) => {
-        const actor = ACTOR_BADGE[log.pelaku] ?? {
-          label: log.pelaku,
-          className: "bg-muted text-foreground",
-        };
-        const detailObj =
-          log.detail && typeof log.detail === "object"
-            ? (log.detail as Record<string, unknown>)
-            : {};
-        const detailKeys = Object.keys(detailObj);
+      <div className="divide-y divide-[#8FB4E3]/15 border-y border-[#8FB4E3]/15">
+        {rows.map((log) => {
+          const actor = ACTOR_BADGE[log.pelaku] ?? {
+            label: log.pelaku,
+            className: "bg-muted text-foreground",
+          };
+          const detailObj =
+            log.detail && typeof log.detail === "object"
+              ? (log.detail as Record<string, unknown>)
+              : {};
+          const detailKeys = Object.keys(detailObj);
 
-        return (
-          <Card key={log.id} className="rounded-2xl">
-            <CardContent className="flex flex-col gap-2 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          return (
+            <div
+              key={log.id}
+              className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between"
+            >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge className={`text-[11px] ${actor.className}`}>
                     {actor.label}
                   </Badge>
-                  <p className="text-sm font-bold">
+                  <p className="text-sm font-bold text-[#EEF1F6]">
                     {ACTION_LABELS[log.aksi] ?? log.aksi}
                   </p>
                 </div>
 
                 {detailKeys.length > 0 && (
-                  <p className="font-mono text-[11px] text-muted-foreground">
+                  <p className="font-mono text-[11px] text-[#8793A8]">
                     {detailKeys
                       .map((k) => `${k}: ${String(detailObj[k])}`)
                       .join(" • ")}
@@ -129,36 +131,25 @@ async function HistoryContent() {
                 )}
               </div>
 
-              <span className="shrink-0 text-xs text-muted-foreground">
+              <span className="shrink-0 text-xs text-[#8793A8]">
                 {formatDateTime(log.created_at)}
               </span>
-            </CardContent>
-          </Card>
-        );
-      })}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
 
 export default function HistoryPage() {
   return (
-    <div className="space-y-6">
-      <section className="rounded-3xl border border-[#8FB4E3]/25 bg-gradient-to-br from-[#16294A] via-[#122340] to-[#0C1B33] p-5 sm:p-7">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#EEF1F6] sm:text-3xl">
-              Riwayat & Audit Log
-            </h1>
-            <p className="mt-1 text-sm text-[#8793A8]">
-              Catatan transparan setiap tindakan agen, keputusanmu, dan status
-              pengajuan.
-            </p>
-          </div>
-          <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-[#8FB4E3] text-[#0C1B33] sm:flex">
-            <History className="size-5" />
-          </span>
-        </div>
-      </section>
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="Catatan Aktivitas"
+        title="Riwayat & Audit Log"
+        description="Catatan transparan setiap tindakan agen, keputusanmu, dan status pengajuan."
+      />
 
       <Suspense
         fallback={

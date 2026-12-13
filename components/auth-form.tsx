@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
 import { loginSchema, signupSchema } from "@/lib/validators/auth";
 import { Button } from "@/components/ui/button";
@@ -110,125 +111,174 @@ export function AuthForm({ nextPath = "/dashboard", initialError }: AuthFormProp
   }
 
   return (
-    <Card className="w-full max-w-md">
-      <CardHeader className="space-y-2">
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-2xl font-bold tracking-tight">
-            {mode === "login" ? "Masuk ke Pandu" : "Daftar Akun Pandu"}
-          </CardTitle>
-        </div>
-        <CardDescription>
-          {mode === "login"
-            ? "Asisten beasiswa otonom untuk mahasiswa Indonesia."
-            : "Buat akun untuk mulai melacak dan menyiapkan beasiswa."}
-        </CardDescription>
-      </CardHeader>
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full max-w-md"
+    >
+      <Card className="w-full rounded-3xl border-[#8FB4E3]/20 bg-[#16294A]/90 shadow-[0_20px_52px_rgba(2,6,14,0.45)] backdrop-blur-md">
+        <CardHeader className="space-y-1.5">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={mode}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <CardTitle className="text-2xl font-extrabold tracking-tight text-[#EEF1F6]">
+                {mode === "login" ? "Masuk ke Pandu" : "Daftar Akun Pandu"}
+              </CardTitle>
+              <CardDescription className="mt-1 text-[#8793A8]">
+                {mode === "login"
+                  ? "Lanjutkan persiapan dan pemantauan beasiswamu."
+                  : "Buat akun untuk mulai mencocokkan dan menyiapkan berkas beasiswa."}
+              </CardDescription>
+            </motion.div>
+          </AnimatePresence>
+        </CardHeader>
 
-      <CardContent className="space-y-4">
-        <div className="grid grid-cols-2 gap-2 rounded-lg bg-muted p-1">
-          <button
-            type="button"
-            onClick={() => {
-              setMode("login");
-              setErrorMessage(null);
-              setInfoMessage(null);
-            }}
-            className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-              mode === "login"
-                ? "bg-background text-foreground shadow-xs"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
+        <CardContent className="space-y-5">
+          <div
+            role="tablist"
+            aria-label="Pilih mode akun"
+            className="grid grid-cols-2 gap-1.5 rounded-xl bg-[#0C1B33] p-1"
           >
-            Masuk
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMode("signup");
-              setErrorMessage(null);
-              setInfoMessage(null);
-            }}
-            className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-              mode === "signup"
-                ? "bg-background text-foreground shadow-xs"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Daftar
-          </button>
-        </div>
+            {(
+              [
+                { id: "login", label: "Masuk" },
+                { id: "signup", label: "Daftar" },
+              ] as const
+            ).map((tab) => {
+              const active = mode === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setMode(tab.id);
+                    setErrorMessage(null);
+                    setInfoMessage(null);
+                  }}
+                  className={`relative min-h-10 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB4E3] ${
+                    active
+                      ? "text-[#0C1B33]"
+                      : "text-[#8793A8] hover:text-[#EEF1F6]"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="auth-mode-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-[#8FB4E3]"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {mode === "signup" && (
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <AnimatePresence initial={false}>
+              {mode === "signup" && (
+                <motion.div
+                  key="fullname-field"
+                  initial={{ opacity: 0, height: 0, y: -6 }}
+                  animate={{ opacity: 1, height: "auto", y: 0 }}
+                  exit={{ opacity: 0, height: 0, y: -6 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="space-y-1.5 pb-1">
+                    <Label htmlFor="fullName">Nama Lengkap</Label>
+                    <Input
+                      id="fullName"
+                      type="text"
+                      placeholder="Budi Santoso"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      required
+                      autoComplete="name"
+                    />
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
             <div className="space-y-1.5">
-              <Label htmlFor="fullName">Nama Lengkap</Label>
+              <Label htmlFor="email">Email</Label>
               <Input
-                id="fullName"
-                type="text"
-                placeholder="Budi Santoso"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
+                id="email"
+                type="email"
+                placeholder="nama@kampus.ac.id"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 required
-                autoComplete="name"
+                autoComplete="email"
               />
             </div>
-          )}
 
-          <div className="space-y-1.5">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              placeholder="nama@kampus.ac.id"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              autoComplete="email"
-            />
-          </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="password">Kata Sandi</Label>
+              <Input
+                id="password"
+                type="password"
+                placeholder="Minimal 6 karakter"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                autoComplete={
+                  mode === "login" ? "current-password" : "new-password"
+                }
+              />
+            </div>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="password">Kata Sandi</Label>
-            <Input
-              id="password"
-              type="password"
-              placeholder="Minimal 6 karakter"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              autoComplete={
-                mode === "login" ? "current-password" : "new-password"
-              }
-            />
-          </div>
+            <AnimatePresence>
+              {errorMessage && (
+                <motion.p
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  role="alert"
+                  className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+                >
+                  {errorMessage}
+                </motion.p>
+              )}
 
-          {errorMessage && (
-            <p
-              role="alert"
-              className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
-            >
-              {errorMessage}
-            </p>
-          )}
+              {infoMessage && (
+                <motion.p
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  role="status"
+                  className="rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-3 py-2 text-sm text-emerald-300"
+                >
+                  {infoMessage}
+                </motion.p>
+              )}
+            </AnimatePresence>
 
-          {infoMessage && (
-            <p
-              role="status"
-              className="rounded-md border border-emerald-500/30 bg-emerald-500/15 px-3 py-2 text-sm text-emerald-300"
-            >
-              {infoMessage}
-            </p>
-          )}
-
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading
-              ? "Memproses..."
-              : mode === "login"
-                ? "Masuk"
-                : "Buat Akun"}
-          </Button>
-        </form>
-      </CardContent>
-    </Card>
+            <motion.div whileTap={{ scale: 0.98 }}>
+              <Button
+                type="submit"
+                className="min-h-11 w-full rounded-xl bg-[#8FB4E3] text-sm font-bold text-[#0C1B33] hover:bg-[#A6C5EB]"
+                disabled={loading}
+              >
+                {loading
+                  ? "Memproses..."
+                  : mode === "login"
+                    ? "Masuk"
+                    : "Buat Akun"}
+              </Button>
+            </motion.div>
+          </form>
+        </CardContent>
+      </Card>
+    </motion.div>
   );
 }

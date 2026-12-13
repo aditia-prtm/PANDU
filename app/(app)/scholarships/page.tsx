@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
-import { ArrowRight, Calendar, GraduationCap, Search } from "lucide-react";
+import { ArrowRight, Calendar, Search } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import {
   getScholarshipRecommendations,
@@ -9,6 +9,7 @@ import {
 } from "@/lib/agent/matching";
 import { formatTanggal, normalizeSyarat } from "@/lib/format";
 import type { DocType, Profile, Scholarship } from "@/types/database";
+import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -161,58 +162,46 @@ async function ScholarshipsList({ searchParams }: ScholarshipsPageProps) {
   }
 
   return (
-    <div className="space-y-5">
-      {/* Navy Header + Search */}
-      <section className="rounded-3xl border border-[#8FB4E3]/25 bg-gradient-to-br from-[#16294A] via-[#122340] to-[#0C1B33] p-5 sm:p-7">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#EEF1F6] sm:text-3xl">
-              Katalog Beasiswa
-            </h1>
-            <p className="mt-1 text-sm text-[#8793A8]">
-              Temukan program aktif lengkap dengan skor kecocokan, syarat
-              terstruktur, dan sumber resmi.
-            </p>
-          </div>
-          <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-[#8FB4E3] text-[#0C1B33] sm:flex">
-            <GraduationCap className="size-5" />
-          </span>
-        </div>
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow="Katalog Aktif"
+        title="Katalog Beasiswa"
+        description="Temukan program aktif lengkap dengan skor kecocokan, syarat terstruktur, dan sumber resmi."
+      />
 
-        <form
-          method="GET"
-          className="mt-4 flex items-center gap-2 rounded-xl border border-[#8FB4E3]/25 bg-[#0C1B33]/90 px-4 py-2"
-        >
-          {activeFilter !== "all" && (
-            <input type="hidden" name="filter" value={activeFilter} />
-          )}
-          <Search className="size-4 shrink-0 text-[#8793A8]" />
-          <input
-            type="search"
-            name="q"
-            defaultValue={query}
-            placeholder="Cari nama beasiswa atau penyelenggara..."
-            className="w-full bg-transparent text-sm text-[#EEF1F6] outline-none placeholder:text-[#8793A8]"
-          />
-          {query && (
-            <Link
-              href={buildHref(activeFilter).replace(
-                `q=${encodeURIComponent(query)}`,
-                ""
-              )}
-              className="shrink-0 text-xs font-medium text-[#8793A8] hover:text-[#EEF1F6]"
-            >
-              Reset
-            </Link>
-          )}
-          <button
-            type="submit"
-            className="shrink-0 rounded-lg bg-[#8FB4E3] px-3.5 py-1.5 text-xs font-bold text-[#0C1B33] transition-colors hover:bg-[#A6C5EB]"
+      <form
+        method="GET"
+        className="flex items-center gap-2 rounded-xl border border-[#8FB4E3]/25 bg-[#16294A]/75 px-4 py-2"
+      >
+        {activeFilter !== "all" && (
+          <input type="hidden" name="filter" value={activeFilter} />
+        )}
+        <Search className="size-4 shrink-0 text-[#8793A8]" aria-hidden="true" />
+        <input
+          type="search"
+          name="q"
+          defaultValue={query}
+          placeholder="Cari nama beasiswa atau penyelenggara..."
+          className="w-full bg-transparent text-sm text-[#EEF1F6] outline-none placeholder:text-[#8793A8]"
+        />
+        {query && (
+          <Link
+            href={buildHref(activeFilter).replace(
+              `q=${encodeURIComponent(query)}`,
+              ""
+            )}
+            className="shrink-0 text-xs font-medium text-[#8793A8] hover:text-[#EEF1F6]"
           >
-            Cari
-          </button>
-        </form>
-      </section>
+            Reset
+          </Link>
+        )}
+        <button
+          type="submit"
+          className="shrink-0 rounded-lg bg-[#8FB4E3] px-3.5 py-1.5 text-xs font-bold text-[#0C1B33] transition-colors hover:bg-[#A6C5EB]"
+        >
+          Cari
+        </button>
+      </form>
 
       {/* Filter Chips */}
       <div className="flex gap-2 overflow-x-auto pb-1">

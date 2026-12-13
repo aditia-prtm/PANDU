@@ -42,7 +42,7 @@ async function AppShell({ children }: { children: React.ReactNode }) {
           pendingApprovalsCount={pendingApprovalsCount ?? 0}
           signOutAction={signOutAction}
         />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-28 sm:pt-8 md:pb-12">
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-24 pb-28 sm:px-6 sm:pt-28 md:pb-14">
           {children}
         </main>
       </div>
