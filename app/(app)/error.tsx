@@ -45,7 +45,7 @@ export default function AppError({ error, retry }: AppErrorProps) {
           </p>
 
           {digest ? (
-            <p className="mt-4 rounded-lg border border-[#8FB4E3]/15 bg-[#0C1B33]/70 px-3 py-1.5 font-mono text-xs text-[#A8B4C6]">
+            <p className="mt-4 rounded-lg border border-[#8FB4E3]/15 bg-[#0C1B33]/70 px-3 py-1.5 text-xs text-[#A8B4C6]">
               Kode referensi: {digest}
             </p>
           ) : null}

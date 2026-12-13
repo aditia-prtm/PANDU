@@ -29,7 +29,7 @@ export default function NotFound() {
           <div className="flex flex-col items-center text-center">
             <PanduMascot mood="empty" compact />
 
-            <p className="mt-4 font-mono text-xs font-semibold tracking-wider text-[#8FB4E3] uppercase">
+            <p className="mt-4 text-xs font-semibold tracking-wider text-[#8FB4E3] uppercase">
               404
             </p>
             <h1

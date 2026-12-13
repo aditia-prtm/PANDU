@@ -191,7 +191,7 @@ export function ApprovalsInbox({ userId, actions }: ApprovalsInboxProps) {
                         <p className="mb-1 font-semibold uppercase tracking-wide text-muted-foreground">
                           Detail Rencana Aksi
                         </p>
-                        <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-[11px] text-foreground/85">
+                        <pre className="overflow-x-auto whitespace-pre-wrap font-sans text-[11px] text-foreground/85">
                           {JSON.stringify(action.payload, null, 2)}
                         </pre>
                       </div>

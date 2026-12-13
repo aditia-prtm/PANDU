@@ -123,7 +123,7 @@ async function HistoryContent() {
                 </div>
 
                 {detailKeys.length > 0 && (
-                  <p className="font-mono text-[11px] text-[#8793A8]">
+                  <p className="text-[11px] text-[#8793A8]">
                     {detailKeys
                       .map((k) => `${k}: ${String(detailObj[k])}`)
                       .join(" • ")}

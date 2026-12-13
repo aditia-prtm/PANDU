@@ -37,7 +37,7 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
             Asisten Persiapan Beasiswa
           </p>
         </div>
-        <Suspense fallback={<div className="h-96 w-full max-w-md rounded-3xl border border-[#8FB4E3]/20 bg-[#16294A]" />}>
+        <Suspense fallback={<div className="h-96 w-full max-w-lg rounded-3xl border border-[#8FB4E3]/20 bg-[#16294A]" />}>
           <LoginContent searchParams={searchParams} />
         </Suspense>
       </main>
