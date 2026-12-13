@@ -141,25 +141,25 @@ export function ApplicationWorkspace({
   return (
     <div className="space-y-6">
       {/* Header Summary */}
-      <section className="rounded-3xl bg-gradient-to-br from-[#FFBE78]/75 via-[#FFD6AC]/70 to-orange-50 p-5 sm:p-7">
+      <section className="rounded-3xl border border-[#8FB4E3]/25 bg-gradient-to-br from-[#16294A] via-[#122340] to-[#0C1B33] p-5 sm:p-7">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge className="bg-zinc-900 text-white hover:bg-zinc-900">
+          <Badge className="bg-[#8FB4E3] font-bold text-[#0C1B33] hover:bg-[#8FB4E3]">
             {APP_STATUS_LABEL[application.status]}
           </Badge>
-          <Badge variant="secondary" className="bg-white/85 text-zinc-900">
+          <Badge variant="secondary" className="bg-[#0C1B33] text-[#EEF1F6]">
             Deadline: {formatTanggal(scholarship.deadline)}
           </Badge>
           {application.skor_kecocokan !== null && (
-            <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100">
+            <Badge className="bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/20">
               {Number(application.skor_kecocokan).toFixed(0)}% Cocok
             </Badge>
           )}
         </div>
 
-        <h1 className="mt-3 text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+        <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#EEF1F6] sm:text-3xl">
           {scholarship.nama}
         </h1>
-        <p className="mt-1 text-sm font-medium text-zinc-800/85">
+        <p className="mt-1 text-sm font-medium text-[#8793A8]">
           {scholarship.penyelenggara}
         </p>
 
@@ -173,7 +173,7 @@ export function ApplicationWorkspace({
                 variant: "outline",
                 size: "sm",
                 className:
-                  "rounded-full border-zinc-900/20 bg-white/85 text-zinc-900 hover:bg-white",
+                  "rounded-xl border-[#8FB4E3]/30 bg-[#0C1B33]/80 text-[#EEF1F6] hover:bg-[#1D355E]",
               })}
             >
               Portal Resmi
@@ -188,7 +188,7 @@ export function ApplicationWorkspace({
           role={feedback.ok ? "status" : "alert"}
           className={`rounded-2xl border px-4 py-3 text-sm ${
             feedback.ok
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
+              ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
               : "border-destructive/30 bg-destructive/10 text-destructive"
           }`}
         >
@@ -201,7 +201,7 @@ export function ApplicationWorkspace({
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <FileCheck2 className="size-5 text-orange-600" />
+              <FileCheck2 className="size-5 text-[#8FB4E3]" />
               Checklist Berkas Wajib
             </CardTitle>
             <CardDescription>
@@ -307,7 +307,7 @@ export function ApplicationWorkspace({
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Sparkles className="size-5 text-orange-600" />
+              <Sparkles className="size-5 text-[#8FB4E3]" />
               Esai Motivasi
             </CardTitle>
             <CardDescription>
@@ -349,7 +349,7 @@ export function ApplicationWorkspace({
                     onClick={() => handleSelectVersion(essay)}
                     className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                       active
-                        ? "border-zinc-900 bg-zinc-900 text-white"
+                        ? "border-[#8FB4E3] bg-[#8FB4E3] font-bold text-[#0C1B33]"
                         : "bg-card text-foreground hover:bg-muted"
                     }`}
                   >
@@ -374,7 +374,7 @@ export function ApplicationWorkspace({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-xs text-muted-foreground">
               {hasPendingEssayFinalization ? (
-                <span className="inline-flex items-center gap-1 font-medium text-amber-700">
+                <span className="inline-flex items-center gap-1 font-medium text-amber-300">
                   <ShieldAlert className="size-3.5" />
                   Menunggu persetujuan finalisasi di{" "}
                   <Link href="/approvals" className="underline">
@@ -383,7 +383,7 @@ export function ApplicationWorkspace({
                   .
                 </span>
               ) : latestEssay?.status === "disetujui" ? (
-                <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
+                <span className="inline-flex items-center gap-1 font-medium text-emerald-300">
                   <CheckCircle2 className="size-3.5" />
                   Esai v{latestEssay.versi} sudah final dan disetujui.
                 </span>
@@ -417,7 +417,7 @@ export function ApplicationWorkspace({
                   <Button
                     type="button"
                     size="sm"
-                    className="rounded-full bg-zinc-900 text-white hover:bg-zinc-800"
+                    className="rounded-xl bg-[#8FB4E3] font-bold text-[#0C1B33] hover:bg-[#A6C5EB]"
                     disabled={busyAction === "finalize_essay"}
                     onClick={() =>
                       void runAction("finalize_essay", () =>
@@ -486,7 +486,7 @@ export function ApplicationWorkspace({
                 <Button
                   type="button"
                   size="sm"
-                  className="shrink-0 rounded-full bg-zinc-900 text-white hover:bg-zinc-800"
+                  className="shrink-0 rounded-xl bg-[#8FB4E3] font-bold text-[#0C1B33] hover:bg-[#A6C5EB]"
                   disabled={!canFinalizeApp || busyAction === "finalize_app"}
                   onClick={() =>
                     void runAction("finalize_app", () =>
@@ -505,7 +505,7 @@ export function ApplicationWorkspace({
             <div className="space-y-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
-                  <p className="text-sm font-bold text-emerald-900">
+                  <p className="text-sm font-bold text-emerald-300">
                     Paket Pengajuan Siap Diunduh
                   </p>
                   <p className="text-xs text-muted-foreground">
@@ -519,7 +519,7 @@ export function ApplicationWorkspace({
                   className={buttonVariants({
                     variant: "outline",
                     size: "sm",
-                    className: "shrink-0 rounded-full bg-white",
+                    className: "shrink-0 rounded-xl border-[#8FB4E3]/30 bg-[#0C1B33] text-[#EEF1F6] hover:bg-[#16294A]",
                   })}
                 >
                   <Download className="size-3.5" />
@@ -550,7 +550,7 @@ export function ApplicationWorkspace({
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3">
-                  <span className="text-xs font-medium text-emerald-800">
+                  <span className="text-xs font-medium text-emerald-300">
                     Status saat ini: {APP_STATUS_LABEL[application.status]}
                   </span>
                   <div className="flex gap-2">

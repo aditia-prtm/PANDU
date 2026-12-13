@@ -117,12 +117,12 @@ export function PanduMascot({
       <div className="flex items-center gap-3">
         <MascotFace mood={mood} />
         <div className="space-y-0.5">
-          <span className="inline-block rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-900">
+          <span className="inline-block rounded-full bg-[#8FB4E3]/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#8FB4E3]">
             {MOOD_BADGE[mood]}
           </span>
-          {title && <p className="text-sm font-bold">{title}</p>}
+          {title && <p className="text-sm font-bold text-[#EEF1F6]">{title}</p>}
           {description && (
-            <p className="text-xs text-zinc-800/80">{description}</p>
+            <p className="text-xs text-[#8793A8]">{description}</p>
           )}
         </div>
       </div>
@@ -130,21 +130,22 @@ export function PanduMascot({
   }
 
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border bg-card px-6 py-10 text-center">
+    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#8FB4E3]/20 bg-[#16294A] px-6 py-10 text-center text-[#EEF1F6]">
       <MascotFace mood={mood} />
-      <span className="rounded-full bg-orange-50 px-3 py-0.5 text-[11px] font-semibold text-orange-700">
+      <span className="rounded-full bg-[#8FB4E3]/20 px-3 py-0.5 text-[11px] font-semibold text-[#8FB4E3]">
         {MOOD_BADGE[mood]}
       </span>
-      {title && <h3 className="text-base font-bold">{title}</h3>}
+      {title && <h3 className="text-base font-bold text-[#EEF1F6]">{title}</h3>}
       {description && (
-        <p className="max-w-md text-sm text-muted-foreground">{description}</p>
+        <p className="max-w-md text-sm text-[#8793A8]">{description}</p>
       )}
       {ctaHref && ctaLabel && (
         <Link
           href={ctaHref}
           className={buttonVariants({
             size: "sm",
-            className: "mt-1 rounded-full bg-zinc-900 text-white hover:bg-zinc-800",
+            className:
+              "mt-1 rounded-xl bg-[#8FB4E3] font-bold text-[#0C1B33] hover:bg-[#A6C5EB]",
           })}
         >
           {ctaLabel}

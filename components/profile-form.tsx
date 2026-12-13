@@ -248,7 +248,7 @@ export function ProfileForm({ initialProfile, email }: ProfileFormProps) {
               role={status.ok ? "status" : "alert"}
               className={`rounded-md border px-3 py-2 text-sm ${
                 status.ok
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                  ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
                   : "border-destructive/30 bg-destructive/10 text-destructive"
               }`}
             >

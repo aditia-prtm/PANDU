@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { PageHeader } from "@/components/page-header";
 import { ProfileForm } from "@/components/profile-form";
 import type { Profile } from "@/types/database";
 
@@ -60,16 +61,12 @@ async function ProfileContent() {
 
 export default function ProfilePage() {
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-          Profil Saya
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Lengkapi data akademikmu agar Pandu bisa mencocokkan syarat beasiswa
-          secara akurat.
-        </p>
-      </div>
+    <div className="space-y-8">
+      <PageHeader
+        eyebrow="Akun & Akademik"
+        title="Profil Saya"
+        description="Lengkapi data akademikmu agar Pandu bisa mencocokkan syarat beasiswa secara akurat."
+      />
       <Suspense
         fallback={
           <div className="text-sm text-muted-foreground">Memuat profil...</div>

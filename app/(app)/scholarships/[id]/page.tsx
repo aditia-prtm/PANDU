@@ -65,25 +65,25 @@ async function ScholarshipDetail({ params }: ScholarshipDetailPageProps) {
         Kembali ke Katalog
       </Link>
 
-      {/* Warm Header Card */}
-      <section className="rounded-3xl bg-gradient-to-br from-[#FFBE78]/75 via-[#FFD6AC]/70 to-orange-50 p-5 sm:p-7">
+      {/* Navy Header Card */}
+      <section className="rounded-3xl border border-[#8FB4E3]/25 bg-gradient-to-br from-[#16294A] via-[#122340] to-[#0C1B33] p-5 sm:p-7">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-3 py-1 text-xs font-medium text-white">
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#0C1B33] px-3 py-1 text-xs font-semibold text-[#8FB4E3]">
             <Calendar className="size-3.5" />
             Deadline: {formatTanggal(scholarship.deadline)}
           </span>
           {scholarship.terakhir_diverifikasi && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1 text-xs font-medium text-zinc-800">
-              <CheckCircle2 className="size-3.5 text-emerald-600" />
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#0C1B33]/80 px-3 py-1 text-xs font-medium text-[#EEF1F6]">
+              <CheckCircle2 className="size-3.5 text-emerald-400" />
               Diverifikasi {formatTanggal(scholarship.terakhir_diverifikasi)}
             </span>
           )}
         </div>
 
-        <h1 className="mt-4 text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+        <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-[#EEF1F6] sm:text-3xl">
           {scholarship.nama}
         </h1>
-        <p className="mt-1 text-sm font-medium text-zinc-800/85 sm:text-base">
+        <p className="mt-1 text-sm font-medium text-[#8793A8] sm:text-base">
           Penyelenggara: {scholarship.penyelenggara}
         </p>
 
@@ -92,7 +92,7 @@ async function ScholarshipDetail({ params }: ScholarshipDetailPageProps) {
             <Link
               href={`/applications/${existingAppId}`}
               className={buttonVariants({
-                className: "rounded-full bg-zinc-900 text-white hover:bg-zinc-800",
+                className: "rounded-xl bg-[#8FB4E3] font-bold text-[#0C1B33] hover:bg-[#A6C5EB]",
               })}
             >
               <Briefcase className="size-4" />
@@ -102,7 +102,7 @@ async function ScholarshipDetail({ params }: ScholarshipDetailPageProps) {
             <form action={startApplicationAction.bind(null, scholarship.id)}>
               <Button
                 type="submit"
-                className="rounded-full bg-zinc-900 text-white hover:bg-zinc-800"
+                className="rounded-xl bg-[#8FB4E3] font-bold text-[#0C1B33] hover:bg-[#A6C5EB]"
               >
                 <Briefcase className="size-4" />
                 Mulai Pengajuan
@@ -118,7 +118,7 @@ async function ScholarshipDetail({ params }: ScholarshipDetailPageProps) {
               className={buttonVariants({
                 variant: "outline",
                 className:
-                  "rounded-full border-zinc-900/20 bg-white/85 text-zinc-900 hover:bg-white",
+                  "rounded-xl border-[#8FB4E3]/30 bg-[#0C1B33]/80 text-[#EEF1F6] hover:bg-[#1D355E]",
               })}
             >
               Buka Sumber Resmi

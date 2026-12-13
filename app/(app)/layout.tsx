@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { signOutAction } from "@/app/(app)/actions";
 import { AppNav } from "@/components/app-nav";
+import { MotionProvider } from "@/components/landing/motion-provider";
 
 async function AppShell({ children }: { children: React.ReactNode }) {
   await connection();
@@ -33,17 +34,19 @@ async function AppShell({ children }: { children: React.ReactNode }) {
   const displayName = profile?.nama || user.email || "Mahasiswa";
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <AppNav
-        displayName={displayName}
-        isAdmin={profile?.role === "admin"}
-        pendingApprovalsCount={pendingApprovalsCount ?? 0}
-        signOutAction={signOutAction}
-      />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-5 pb-24 sm:pt-7 md:pb-10">
-        {children}
-      </main>
-    </div>
+    <MotionProvider>
+      <div className="pandu-canvas flex min-h-screen flex-col text-[#EEF1F6]">
+        <AppNav
+          displayName={displayName}
+          isAdmin={profile?.role === "admin"}
+          pendingApprovalsCount={pendingApprovalsCount ?? 0}
+          signOutAction={signOutAction}
+        />
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-24 pb-28 sm:px-6 sm:pt-28 md:pb-14">
+          {children}
+        </main>
+      </div>
+    </MotionProvider>
   );
 }
 

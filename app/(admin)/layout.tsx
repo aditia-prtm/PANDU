@@ -29,15 +29,18 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-muted/20">
-      <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4">
+    <div className="pandu-canvas flex min-h-screen flex-col text-[#EEF1F6]">
+      <header className="sticky top-0 z-20 border-b border-[#8FB4E3]/18 bg-[#0C1B33]/85 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4">
           <div className="flex items-center gap-6">
             <Link
               href="/admin/scholarships"
-              className="flex items-center gap-2 text-lg font-bold tracking-tight"
+              className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#EEF1F6]"
             >
-              Pandu
+              <span className="flex size-8 items-center justify-center rounded-lg bg-[#8FB4E3] text-sm font-extrabold text-[#0C1B33]">
+                P
+              </span>
+              <span>Pandu</span>
               <Badge variant="secondary">Admin</Badge>
             </Link>
             <nav className="flex items-center gap-4 text-sm font-medium">

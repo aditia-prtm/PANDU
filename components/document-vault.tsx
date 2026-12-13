@@ -32,8 +32,8 @@ interface DocumentVaultProps {
 }
 
 const STATUS_BADGE_CLASS: Record<VerifyStatus, string> = {
-  valid: "bg-emerald-100 text-emerald-800 hover:bg-emerald-100",
-  belum: "bg-amber-100 text-amber-800 hover:bg-amber-100",
+  valid: "bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/20",
+  belum: "bg-amber-500/20 text-amber-300 hover:bg-amber-500/20",
   tidak_valid: "bg-red-100 text-red-800 hover:bg-red-100",
 };
 
@@ -252,7 +252,7 @@ export function DocumentVault({ documents }: DocumentVaultProps) {
                 role={feedback.ok ? "status" : "alert"}
                 className={`rounded-xl border px-3 py-2 text-sm ${
                   feedback.ok
-                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
+                    ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
                     : "border-destructive/30 bg-destructive/10 text-destructive"
                 }`}
               >
@@ -306,7 +306,7 @@ export function DocumentVault({ documents }: DocumentVaultProps) {
                   <CardContent className="space-y-4 pt-5">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div className="flex items-start gap-3">
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#0C1B33] text-[#8FB4E3]">
                           <FileText className="size-5" />
                         </span>
                         <div className="min-w-0 space-y-1">
@@ -390,7 +390,7 @@ export function DocumentVault({ documents }: DocumentVaultProps) {
                           <button
                             type="button"
                             onClick={() => startEdit(doc)}
-                            className="text-xs font-semibold text-orange-600 hover:underline"
+                            className="text-xs font-semibold text-[#8FB4E3] hover:underline"
                           >
                             Koreksi Manual
                           </button>
