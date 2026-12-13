@@ -20,6 +20,7 @@ import {
 import { VERIFY_STATUS_LABELS } from "@/lib/validators/document";
 import { DOC_TYPE_LABELS, DOC_TYPE_OPTIONS } from "@/lib/validators/scholarship";
 import type { DocType, DocumentItem, VerifyStatus } from "@/types/database";
+import { PanduMascot } from "@/components/pandu-mascot";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -289,12 +290,11 @@ export function DocumentVault({ documents }: DocumentVaultProps) {
         </h2>
 
         {documents.length === 0 ? (
-          <Card className="rounded-2xl">
-            <CardContent className="py-10 text-center text-sm text-muted-foreground">
-              Belum ada berkas di brankas. Unggah KTP, KK, KTM, atau transkrip
-              untuk dipakai ulang di setiap pengajuan beasiswa.
-            </CardContent>
-          </Card>
+          <PanduMascot
+            mood="empty"
+            title="Brankas Berkas Masih Kosong"
+            description="Unggah KTP, KK, KTM, atau transkrip sekali di sini agar otomatis terpasang di setiap pengajuan beasiswa."
+          />
         ) : (
           <div className="space-y-3">
             {documents.map((doc) => {

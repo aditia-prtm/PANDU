@@ -65,10 +65,10 @@ Tick items as they are completed.
 - [x] Auto-expire scholarships after deadline
 
 ## Phase 8 — Polish and release
-- [ ] History page
-- [ ] Mascot states and empty states
-- [ ] Mobile QA, loading/error states
-- [ ] Security review against the checklist in `docs/ARCHITECTURE.md`
+- [x] History page
+- [x] Mascot states and empty states
+- [x] Mobile QA, loading/error states
+- [x] Security review against the checklist in `docs/ARCHITECTURE.md`
 - [ ] Deploy to Vercel; test with real students
 
 ## Later (post-MVP)

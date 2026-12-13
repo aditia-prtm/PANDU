@@ -6,6 +6,7 @@ import { ArrowRight, Bell, CalendarClock } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { formatTanggal, getWibDateWindow } from "@/lib/format";
 import type { Reminder } from "@/types/database";
+import { PanduMascot } from "@/components/pandu-mascot";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -113,12 +114,13 @@ async function NotificationsContent() {
         </h2>
 
         {reminderList.length === 0 ? (
-          <Card className="rounded-2xl">
-            <CardContent className="py-10 text-center text-sm text-muted-foreground">
-              Belum ada pengingat tenggat waktu. Pengingat otomatis dikirim H-7,
-              H-3, dan H-1 sebelum deadline pengajuan aktifmu.
-            </CardContent>
-          </Card>
+          <PanduMascot
+            mood={upcomingDeadlines.length > 0 ? "panic" : "happy"}
+            title="Belum Ada Pengingat Terjadwal"
+            description="Pengingat otomatis akan dikirim di sini pada H-7, H-3, dan H-1 sebelum batas pendaftaran pengajuan aktifmu."
+            ctaHref="/applications"
+            ctaLabel="Lihat Pengajuan"
+          />
         ) : (
           <div className="space-y-2.5">
             {reminderList.map((item) => (

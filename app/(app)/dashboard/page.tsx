@@ -17,6 +17,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getScholarshipRecommendations } from "@/lib/agent/matching";
 import { formatTanggal, normalizeSyarat } from "@/lib/format";
 import type { DocType, Profile, Scholarship } from "@/types/database";
+import { PanduMascot } from "@/components/pandu-mascot";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -37,24 +38,33 @@ async function DashboardContent() {
     redirect("/login");
   }
 
-  const [{ data: rawProfile }, { data: rawScholarships }, { data: rawDocs }] =
-    await Promise.all([
-      supabase
-        .from("profiles")
-        .select(
-          "id, role, nama, kampus, jurusan, semester, ipk, penghasilan_ortu, daerah_asal, prestasi, created_at, updated_at"
-        )
-        .eq("id", user.id)
-        .maybeSingle(),
-      supabase
-        .from("scholarships")
-        .select(
-          "id, nama, penyelenggara, deskripsi, sumber_url, deadline, syarat, status, terakhir_diverifikasi, created_at, updated_at"
-        )
-        .eq("status", "published")
-        .order("deadline", { ascending: true, nullsFirst: false }),
-      supabase.from("documents").select("jenis").eq("user_id", user.id),
-    ]);
+  const [
+    { data: rawProfile },
+    { data: rawScholarships },
+    { data: rawDocs },
+    { count: pendingActionsCount },
+  ] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select(
+        "id, role, nama, kampus, jurusan, semester, ipk, penghasilan_ortu, daerah_asal, prestasi, created_at, updated_at"
+      )
+      .eq("id", user.id)
+      .maybeSingle(),
+    supabase
+      .from("scholarships")
+      .select(
+        "id, nama, penyelenggara, deskripsi, sumber_url, deadline, syarat, status, terakhir_diverifikasi, created_at, updated_at"
+      )
+      .eq("status", "published")
+      .order("deadline", { ascending: true, nullsFirst: false }),
+    supabase.from("documents").select("jenis").eq("user_id", user.id),
+    supabase
+      .from("agent_actions")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", user.id)
+      .eq("status", "pending"),
+  ]);
 
   const profile: Profile | null = rawProfile
     ? {
@@ -152,7 +162,7 @@ async function DashboardContent() {
           </Link>
         </div>
 
-        <div className="mt-6 flex items-start justify-between gap-4">
+        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold uppercase tracking-wide text-zinc-800/80">
@@ -174,13 +184,32 @@ async function DashboardContent() {
             </h1>
           </div>
 
-          <Link
-            href="/profile"
-            aria-label="Buka halaman profil"
-            className="flex size-11 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-white shadow-sm transition-transform hover:scale-105"
-          >
-            <ArrowUpRight className="size-5" />
-          </Link>
+          <div className="flex items-center justify-between gap-3 sm:justify-end">
+            <PanduMascot
+              compact
+              mood={
+                (pendingActionsCount ?? 0) > 0
+                  ? "approval"
+                  : isProfileComplete
+                    ? "proud"
+                    : "happy"
+              }
+              title={
+                (pendingActionsCount ?? 0) > 0
+                  ? `${pendingActionsCount} butuh izinmu`
+                  : isProfileComplete
+                    ? "Profil lengkap"
+                    : "Ayo lengkapi profil"
+              }
+            />
+            <Link
+              href="/profile"
+              aria-label="Buka halaman profil"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-white shadow-sm transition-transform hover:scale-105"
+            >
+              <ArrowUpRight className="size-5" />
+            </Link>
+          </div>
         </div>
 
         {/* Step Tracker */}

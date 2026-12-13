@@ -7,6 +7,7 @@ import {
   Briefcase,
   FileText,
   GraduationCap,
+  History,
   Home,
   Inbox,
   LogOut,
@@ -104,7 +105,20 @@ export function AppNav({
             </nav>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            <Link
+              href="/history"
+              aria-label="Riwayat & Audit Log"
+              className={cn(
+                "flex size-9 items-center justify-center rounded-full border transition-colors",
+                pathname === "/history"
+                  ? "border-zinc-900 bg-zinc-900 text-white"
+                  : "border-border bg-background text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <History className="size-4" />
+            </Link>
+
             <Link
               href="/notifications"
               aria-label="Notifikasi & Pengingat"
@@ -146,7 +160,7 @@ export function AppNav({
       {/* Mobile Floating Pill Bottom Navigation */}
       <nav
         aria-label="Navigasi utama"
-        className="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full border border-border/80 bg-white/95 p-1.5 shadow-xl backdrop-blur-md md:hidden"
+        className="fixed bottom-4 left-1/2 z-40 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border border-border/80 bg-white/95 p-1.5 shadow-xl backdrop-blur-md md:hidden"
       >
         {navItems.map((item) => {
           const Icon = item.icon;

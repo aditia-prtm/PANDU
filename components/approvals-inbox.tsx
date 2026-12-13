@@ -12,6 +12,7 @@ import { createClient } from "@/lib/supabase/client";
 import { decideApprovalAction } from "@/app/(app)/approvals/actions";
 import { isValidToolName, TOOL_LABELS } from "@/lib/agent/risk";
 import type { ActionStatus, AgentAction } from "@/types/database";
+import { PanduMascot } from "@/components/pandu-mascot";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -134,12 +135,11 @@ export function ApprovalsInbox({ userId, actions }: ApprovalsInboxProps) {
         </div>
 
         {pendingActions.length === 0 ? (
-          <Card className="rounded-2xl">
-            <CardContent className="py-10 text-center text-sm text-muted-foreground">
-              Tidak ada aksi berisiko tinggi yang menunggu persetujuanmu saat
-              ini.
-            </CardContent>
-          </Card>
+          <PanduMascot
+            mood="happy"
+            title="Tidak Ada Persetujuan Tertunda"
+            description="Semua aksi berisiko tinggi (seperti finalisasi esai atau pengajuan) akan muncul di sini untuk meminta izinmu terlebih dahulu."
+          />
         ) : (
           <div className="space-y-3">
             {pendingActions.map((action) => {

@@ -6,9 +6,8 @@ import { ArrowRight, Briefcase, Calendar } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { formatTanggal } from "@/lib/format";
 import type { ApplicationStatus } from "@/types/database";
+import { PanduMascot } from "@/components/pandu-mascot";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 
 const APP_STATUS_META: Record<
   ApplicationStatus,
@@ -69,20 +68,13 @@ async function ApplicationsList() {
 
   if (!apps || apps.length === 0) {
     return (
-      <Card className="rounded-2xl">
-        <CardContent className="space-y-4 py-12 text-center">
-          <p className="text-sm text-muted-foreground">
-            Kamu belum memulai pengajuan beasiswa apa pun. Pilih beasiswa dari
-            katalog untuk membuat checklist berkas dan draf esai.
-          </p>
-          <Link
-            href="/scholarships?filter=recommended"
-            className={buttonVariants({ className: "rounded-full" })}
-          >
-            Lihat Rekomendasi Beasiswa
-          </Link>
-        </CardContent>
-      </Card>
+      <PanduMascot
+        mood="empty"
+        title="Belum Ada Pengajuan Beasiswa"
+        description="Pilih beasiswa dari katalog untuk membuat checklist berkas dan draf esai pertamamu."
+        ctaHref="/scholarships?filter=recommended"
+        ctaLabel="Lihat Rekomendasi Beasiswa"
+      />
     );
   }
 
