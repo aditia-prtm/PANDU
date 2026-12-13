@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Bell,
   Briefcase,
   FileText,
   GraduationCap,
@@ -104,6 +105,19 @@ export function AppNav({
           </div>
 
           <div className="flex items-center gap-2.5">
+            <Link
+              href="/notifications"
+              aria-label="Notifikasi & Pengingat"
+              className={cn(
+                "flex size-9 items-center justify-center rounded-full border transition-colors",
+                pathname === "/notifications"
+                  ? "border-zinc-900 bg-zinc-900 text-white"
+                  : "border-border bg-background text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <Bell className="size-4" />
+            </Link>
+
             <div className="hidden items-center gap-2.5 sm:flex">
               <div className="flex size-8 items-center justify-center rounded-full bg-orange-100 text-xs font-semibold text-orange-700">
                 {initial}

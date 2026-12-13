@@ -141,8 +141,8 @@ async function DashboardContent() {
           </div>
 
           <Link
-            href="/profile"
-            aria-label="Status notifikasi dan profil"
+            href="/notifications"
+            aria-label="Notifikasi dan pengingat"
             className="relative flex size-10 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-xs transition-transform hover:scale-105"
           >
             <Bell className="size-4" />

@@ -53,7 +53,7 @@ checks, reminders) and asks for explicit human approval before any critical acti
 4. As a student, I see a checklist of what I still need for a scholarship.
 5. As a student, I get a draft essay I can edit.
 6. As a student, I review and approve before anything is finalized.
-7. As a student, I get Telegram reminders before deadlines.
+7. As a student, I get in-app deadline reminders before deadlines.
 8. As a student, I can see everything the agent did on my behalf.
 
 **Admin**
@@ -73,7 +73,7 @@ checks, reminders) and asks for explicit human approval before any critical acti
 | FR-7 | Essay drafting by agent, editable by user, versioned | P0 |
 | FR-8 | Approval inbox: pending high-risk actions with full details, approve/reject | P0 |
 | FR-9 | Finalization flow ending in a downloadable submission package and user-confirmed "submitted" | P0 |
-| FR-10 | Deadline reminders via Telegram (7/3/1 days) | P1 |
+| FR-10 | In-app deadline reminders (7/3/1 days); Telegram optional post-MVP | P1 |
 | FR-11 | Realtime badge/notification when an approval is pending | P1 |
 | FR-12 | History page showing agent actions and audit log | P1 |
 | FR-13 | Admin CRUD for scholarships | P0 |
@@ -123,8 +123,8 @@ The agent must never claim an application was submitted unless the user confirme
 
 ## 11. Release plan
 
-- **MVP:** P0 features, manual scholarship data, Telegram reminders.
-- **Phase 2:** agent-based scholarship discovery with admin review queue, WhatsApp channel,
+- **MVP:** P0 features, manual scholarship data, in-app deadline reminders.
+- **Phase 2:** agent-based scholarship discovery with admin review queue, Telegram & WhatsApp channels,
   user-submitted scholarship tips.
 - **Phase 3:** college-admission support using the same generic "program" model.
 

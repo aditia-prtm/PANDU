@@ -16,7 +16,7 @@ create type application_status as enum ('draft', 'siap', 'menunggu_persetujuan',
 create type essay_status as enum ('draf_agen', 'diedit_user', 'disetujui');
 create type risk_level as enum ('rendah', 'tinggi');
 create type action_status as enum ('pending', 'approved', 'rejected', 'executed', 'failed');
-create type reminder_channel as enum ('whatsapp', 'telegram', 'email');
+create type reminder_channel as enum ('whatsapp', 'telegram', 'email', 'in_app');
 create type reminder_status as enum ('terjadwal', 'terkirim', 'gagal');
 
 -- 2. FUNGSI BANTU
@@ -200,9 +200,16 @@ create policy "profil sendiri - ubah" on profiles for update
 create policy "dokumen sendiri" on documents for all
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 
--- scholarships: semua user login boleh baca yang published, admin kelola semua
+-- scholarships: semua user login boleh baca yang published atau yang sudah diajukannya, admin kelola semua
 create policy "beasiswa published - baca" on scholarships for select
-  using (status = 'published' or is_admin());
+  using (
+    status = 'published'
+    or is_admin()
+    or exists (
+      select 1 from applications a
+      where a.scholarship_id = scholarships.id and a.user_id = auth.uid()
+    )
+  );
 create policy "beasiswa - admin kelola" on scholarships for all
   using (is_admin()) with check (is_admin());
 

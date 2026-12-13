@@ -49,6 +49,20 @@ export interface Essay {
   created_at: string;
 }
 
+export type ReminderChannel = "whatsapp" | "telegram" | "email" | "in_app";
+
+export type ReminderStatus = "terjadwal" | "terkirim" | "gagal";
+
+export interface Reminder {
+  id: string;
+  user_id: string;
+  application_id: string | null;
+  pesan: string;
+  waktu_kirim: string;
+  kanal: ReminderChannel;
+  status: ReminderStatus;
+}
+
 export type RiskLevel = "rendah" | "tinggi";
 
 export type ActionStatus =

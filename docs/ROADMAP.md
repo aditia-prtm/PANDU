@@ -60,10 +60,9 @@ Tick items as they are completed.
 - [x] Submission package generation and "I have submitted" confirmation
 
 ## Phase 7 — Reminders and notifications
-- [ ] Telegram bot + webhook with secret verification
-- [ ] Telegram account linking flow
-- [ ] Daily Inngest function for 7/3/1-day reminders
-- [ ] Auto-expire scholarships after deadline
+- [x] In-app notifications UI + `reminders` table integration
+- [x] Daily cron route (`CRON_SECRET`) for 7/3/1-day reminders & 7-day action timeout
+- [x] Auto-expire scholarships after deadline
 
 ## Phase 8 — Polish and release
 - [ ] History page
@@ -74,5 +73,5 @@ Tick items as they are completed.
 
 ## Later (post-MVP)
 - Agent-based scholarship discovery with admin review queue
-- WhatsApp channel
+- Telegram & WhatsApp notification channels (bot + webhook + account linking)
 - College admission as a second "program" type

@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { formatTanggal } from "@/lib/format";
 import { SCHOLARSHIP_STATUS_LABELS } from "@/lib/validators/scholarship";
 import type { ScholarshipStatus } from "@/types/database";
+import { AdminMaintenanceButton } from "@/components/admin-maintenance-button";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -105,10 +106,13 @@ export default function AdminScholarshipsPage() {
           </p>
         </div>
 
-        <Link href="/admin/scholarships/new" className={buttonVariants()}>
-          <Plus className="size-4" />
-          Tambah Beasiswa
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <AdminMaintenanceButton />
+          <Link href="/admin/scholarships/new" className={buttonVariants()}>
+            <Plus className="size-4" />
+            Tambah Beasiswa
+          </Link>
+        </div>
       </div>
 
       <Suspense

@@ -54,7 +54,7 @@ async function ApplicationsList() {
   const { data: apps, error } = await supabase
     .from("applications")
     .select(
-      "id, status, skor_kecocokan, updated_at, scholarships(id, nama, penyelenggara, deadline)"
+      "id, status, skor_kecocokan, updated_at, scholarships(id, nama, penyelenggara, deadline, status)"
     )
     .eq("user_id", user.id)
     .order("updated_at", { ascending: false });
@@ -123,6 +123,11 @@ async function ApplicationsList() {
                   <Calendar className="size-3" />
                   {formatTanggal(scholarship?.deadline ?? null)}
                 </span>
+                {scholarship?.status === "expired" && (
+                  <Badge variant="outline" className="text-[11px] text-destructive">
+                    Beasiswa Kedaluwarsa
+                  </Badge>
+                )}
                 {app.skor_kecocokan !== null && (
                   <Badge variant="outline" className="text-[11px]">
                     {Number(app.skor_kecocokan).toFixed(0)}% Cocok

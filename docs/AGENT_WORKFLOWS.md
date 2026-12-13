@@ -33,7 +33,7 @@ How the Pandu agent thinks, acts, and asks for approval.
 | `build_checklist` | Creates `application_checklist` rows from `syarat.berkas` | `rendah` |
 | `draft_essay` | Writes a draft essay (status `draf_agen`) | `rendah` |
 | `schedule_reminder` | Inserts rows into `reminders` | `rendah` |
-| `send_reminder` | Sends a due reminder via Telegram | `rendah` |
+| `send_reminder` | Delivers a due in-app reminder (Telegram optional post-MVP) | `rendah` |
 | `mark_scholarship_expired` | Sets status `expired` after deadline | `rendah` |
 | `finalize_essay` | Locks the essay as the final version | `tinggi` |
 | `finalize_application` | Builds the final submission package, sets `menunggu_persetujuan` | `tinggi` |
@@ -101,10 +101,10 @@ Preconditions: checklist 100% `terpenuhi`, essay `disetujui`.
 Risk: `tinggi`.
 
 ### 4.5 Deadline reminders
-- Inngest scheduled function (daily) finds applications whose deadline is within 7/3/1 days and
+- Daily cron route (protected by `CRON_SECRET`) finds applications whose deadline is within 7/3/1 days and
   not `terkirim`.
-- Creates `reminders`, sends via Telegram, marks `terkirim`.
-- Also marks scholarships `expired` when deadline passes.
+- Creates `reminders` (in-app notifications; Telegram optional post-MVP) and marks due reminders `terkirim`.
+- Also marks scholarships `expired` when deadline passes and expires `pending` actions older than 7 days.
 Risk: `rendah`.
 
 ## 5. Prompting guidelines

@@ -15,6 +15,24 @@ export function formatTanggal(dateStr: string | null): string {
 }
 
 /**
+ * Returns today's date and a future date (YYYY-MM-DD) in Asia/Jakarta (UTC+7).
+ */
+export function getWibDateWindow(daysAhead = 7): {
+  today: string;
+  future: string;
+} {
+  const now = new Date();
+  const wibToday = new Date(now.getTime() + 7 * 60 * 60 * 1000);
+  const wibFuture = new Date(
+    wibToday.getTime() + daysAhead * 24 * 60 * 60 * 1000
+  );
+  return {
+    today: wibToday.toISOString().slice(0, 10),
+    future: wibFuture.toISOString().slice(0, 10),
+  };
+}
+
+/**
  * Safely normalizes a JSONB `syarat` value into a typed ScholarshipSyarat object.
  */
 export function normalizeSyarat(raw: unknown): ScholarshipSyarat {

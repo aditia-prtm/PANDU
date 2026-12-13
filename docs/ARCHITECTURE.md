@@ -105,8 +105,8 @@ filter by `user_id` explicitly and write `audit_logs`.
 | `GROQ_API_KEY` | server only | from console.groq.com |
 | `GROQ_MODEL` | server only | model id from Groq's current list |
 | `CRON_SECRET` | server only | protects cron routes |
-| `TELEGRAM_BOT_TOKEN` | server only | optional |
-| `TELEGRAM_WEBHOOK_SECRET` | server only | optional, verify incoming webhooks |
+| `TELEGRAM_BOT_TOKEN` | server only | optional (post-MVP) |
+| `TELEGRAM_WEBHOOK_SECRET` | server only | optional (post-MVP), verify incoming webhooks |
 | `NEXT_PUBLIC_APP_URL` | both | used in approval links |
 
 ## 5. Supabase clients

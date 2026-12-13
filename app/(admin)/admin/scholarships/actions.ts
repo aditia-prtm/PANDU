@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { runDailyMaintenance } from "@/lib/agent/reminders";
 import {
   scholarshipSchema,
   type ScholarshipInput,
@@ -170,4 +171,29 @@ export async function deleteScholarshipAction(
     ok: true,
     message: "Beasiswa berhasil dihapus.",
   };
+}
+
+export async function runDailyMaintenanceAdminAction(): Promise<ScholarshipActionResult> {
+  const auth = await requireAdmin();
+  if ("error" in auth) {
+    return { ok: false, message: auth.error ?? "Akses ditolak." };
+  }
+
+  try {
+    const res = await runDailyMaintenance();
+    revalidatePath("/admin/scholarships");
+    revalidatePath("/scholarships");
+    revalidatePath("/notifications");
+
+    return {
+      ok: true,
+      message: `Selesai (${res.todayWib}): ${res.expiredScholarshipsCount} beasiswa kedaluwarsa, ${res.expiredActionsCount} aksi timeout, ${res.remindersSentCount} pengingat dikirim.`,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      message:
+        err instanceof Error ? err.message : "Gagal menjalankan pemeliharaan.",
+    };
+  }
 }
