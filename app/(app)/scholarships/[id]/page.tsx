@@ -2,11 +2,12 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { ArrowLeft, Calendar, CheckCircle2, ExternalLink } from "lucide-react";
+import { ArrowLeft, Briefcase, Calendar, CheckCircle2, ExternalLink } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import { startApplicationAction } from "@/app/(app)/applications/actions";
 import { formatTanggal, normalizeSyarat } from "@/lib/format";
 import { DOC_TYPE_LABELS } from "@/lib/validators/scholarship";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -19,18 +20,34 @@ async function ScholarshipDetail({ params }: ScholarshipDetailPageProps) {
   const { id } = await params;
 
   const supabase = await createClient();
-  const { data: scholarship, error } = await supabase
-    .from("scholarships")
-    .select(
-      "id, nama, penyelenggara, deskripsi, sumber_url, deadline, syarat, status, terakhir_diverifikasi"
-    )
-    .eq("id", id)
-    .eq("status", "published")
-    .maybeSingle();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const [{ data: scholarship, error }, existingAppRes] = await Promise.all([
+    supabase
+      .from("scholarships")
+      .select(
+        "id, nama, penyelenggara, deskripsi, sumber_url, deadline, syarat, status, terakhir_diverifikasi"
+      )
+      .eq("id", id)
+      .eq("status", "published")
+      .maybeSingle(),
+    user
+      ? supabase
+          .from("applications")
+          .select("id")
+          .eq("user_id", user.id)
+          .eq("scholarship_id", id)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
+  ]);
 
   if (error || !scholarship) {
     notFound();
   }
+
+  const existingAppId = existingAppRes.data?.id ?? null;
 
   const syarat = normalizeSyarat(scholarship.syarat);
 
@@ -70,21 +87,45 @@ async function ScholarshipDetail({ params }: ScholarshipDetailPageProps) {
           Penyelenggara: {scholarship.penyelenggara}
         </p>
 
-        {scholarship.sumber_url && (
-          <div className="mt-5">
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          {existingAppId ? (
+            <Link
+              href={`/applications/${existingAppId}`}
+              className={buttonVariants({
+                className: "rounded-full bg-zinc-900 text-white hover:bg-zinc-800",
+              })}
+            >
+              <Briefcase className="size-4" />
+              Buka Workspace Pengajuan
+            </Link>
+          ) : (
+            <form action={startApplicationAction.bind(null, scholarship.id)}>
+              <Button
+                type="submit"
+                className="rounded-full bg-zinc-900 text-white hover:bg-zinc-800"
+              >
+                <Briefcase className="size-4" />
+                Mulai Pengajuan
+              </Button>
+            </form>
+          )}
+
+          {scholarship.sumber_url && (
             <a
               href={scholarship.sumber_url}
               target="_blank"
               rel="noopener noreferrer"
               className={buttonVariants({
-                className: "rounded-full bg-zinc-900 text-white hover:bg-zinc-800",
+                variant: "outline",
+                className:
+                  "rounded-full border-zinc-900/20 bg-white/85 text-zinc-900 hover:bg-white",
               })}
             >
               Buka Sumber Resmi
               <ExternalLink className="size-4" />
             </a>
-          </div>
-        )}
+          )}
+        </div>
       </section>
 
       <Card className="rounded-2xl">

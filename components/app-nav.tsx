@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Briefcase,
   FileText,
   GraduationCap,
   Home,
@@ -33,6 +34,7 @@ export function AppNav({
   const navItems = [
     { href: "/dashboard", label: "Dasbor", icon: Home, badge: 0 },
     { href: "/scholarships", label: "Beasiswa", icon: GraduationCap, badge: 0 },
+    { href: "/applications", label: "Pengajuan", icon: Briefcase, badge: 0 },
     { href: "/documents", label: "Berkas", icon: FileText, badge: 0 },
     {
       href: "/approvals",

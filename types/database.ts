@@ -11,6 +11,44 @@ export type DocType =
 
 export type VerifyStatus = "belum" | "valid" | "tidak_valid";
 
+export type ApplicationStatus =
+  | "draft"
+  | "siap"
+  | "menunggu_persetujuan"
+  | "terkirim"
+  | "diterima"
+  | "ditolak";
+
+export type EssayStatus = "draf_agen" | "diedit_user" | "disetujui";
+
+export interface Application {
+  id: string;
+  user_id: string;
+  scholarship_id: string;
+  skor_kecocokan: number | null;
+  alasan_kecocokan: string | null;
+  status: ApplicationStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ApplicationChecklistItem {
+  id: string;
+  application_id: string;
+  jenis_berkas: DocType;
+  document_id: string | null;
+  terpenuhi: boolean;
+}
+
+export interface Essay {
+  id: string;
+  application_id: string;
+  versi: number;
+  isi: string;
+  status: EssayStatus;
+  created_at: string;
+}
+
 export type RiskLevel = "rendah" | "tinggi";
 
 export type ActionStatus =

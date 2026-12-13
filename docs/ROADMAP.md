@@ -53,11 +53,11 @@ Tick items as they are completed.
 - [x] Tests 1–6 from `docs/AGENT_WORKFLOWS.md` section 7
 
 ## Phase 6 — Application workspace
-- [ ] Create application from scholarship detail
-- [ ] Auto checklist from `syarat.berkas`
-- [ ] Essay drafting + versions + editor
-- [ ] `finalize_essay` and `finalize_application` as high-risk actions
-- [ ] Submission package generation and "I have submitted" confirmation
+- [x] Create application from scholarship detail
+- [x] Auto checklist from `syarat.berkas`
+- [x] Essay drafting + versions + editor
+- [x] `finalize_essay` and `finalize_application` as high-risk actions
+- [x] Submission package generation and "I have submitted" confirmation
 
 ## Phase 7 — Reminders and notifications
 - [ ] Telegram bot + webhook with secret verification

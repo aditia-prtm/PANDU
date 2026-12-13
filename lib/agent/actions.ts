@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { writeAuditLog } from "@/lib/agent/audit";
+import {
+  DEFAULT_EXECUTORS,
+  type ActionExecutor,
+} from "@/lib/agent/executors";
 import { getToolRisk, isValidToolName, type ToolName } from "@/lib/agent/risk";
 import type { AgentAction } from "@/types/database";
 
@@ -14,21 +18,6 @@ const createActionSchema = z.object({
     .trim()
     .min(3, "Alasan agen wajib diisi untuk setiap aksi"),
 });
-
-export type ActionExecutor = (action: AgentAction) => Promise<void>;
-
-const DEFAULT_EXECUTORS: Record<ToolName, ActionExecutor> = {
-  match_scholarships: async () => {},
-  check_documents: async () => {},
-  build_checklist: async () => {},
-  draft_essay: async () => {},
-  schedule_reminder: async () => {},
-  send_reminder: async () => {},
-  mark_scholarship_expired: async () => {},
-  finalize_essay: async () => {},
-  finalize_application: async () => {},
-  delete_user_data: async () => {},
-};
 
 export interface CreateActionResult {
   ok: boolean;
