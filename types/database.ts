@@ -11,6 +11,30 @@ export type DocType =
 
 export type VerifyStatus = "belum" | "valid" | "tidak_valid";
 
+export type RiskLevel = "rendah" | "tinggi";
+
+export type ActionStatus =
+  | "pending"
+  | "approved"
+  | "rejected"
+  | "executed"
+  | "failed";
+
+export interface AgentAction {
+  id: string;
+  user_id: string;
+  application_id: string | null;
+  tipe_aksi: string;
+  risk: RiskLevel;
+  payload: Record<string, unknown>;
+  alasan_agen: string | null;
+  status: ActionStatus;
+  created_at: string;
+  decided_at: string | null;
+  executed_at: string | null;
+  error: string | null;
+}
+
 export type ScholarshipStatus = "pending_review" | "published" | "expired";
 
 export interface DocumentItem {

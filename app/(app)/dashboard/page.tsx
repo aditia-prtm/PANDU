@@ -14,7 +14,9 @@ import {
   UserCheck,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import { getScholarshipRecommendations } from "@/lib/agent/matching";
 import { formatTanggal, normalizeSyarat } from "@/lib/format";
+import type { DocType, Profile, Scholarship } from "@/types/database";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -35,29 +37,51 @@ async function DashboardContent() {
     redirect("/login");
   }
 
-  const [
-    { data: profile },
-    { data: upcomingScholarships },
-    { count: publishedCount },
-  ] = await Promise.all([
-    supabase
-      .from("profiles")
-      .select(
-        "nama, role, kampus, jurusan, semester, ipk, penghasilan_ortu, daerah_asal"
-      )
-      .eq("id", user.id)
-      .maybeSingle(),
-    supabase
-      .from("scholarships")
-      .select("id, nama, penyelenggara, deadline, syarat")
-      .eq("status", "published")
-      .order("deadline", { ascending: true, nullsFirst: false })
-      .limit(4),
-    supabase
-      .from("scholarships")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "published"),
-  ]);
+  const [{ data: rawProfile }, { data: rawScholarships }, { data: rawDocs }] =
+    await Promise.all([
+      supabase
+        .from("profiles")
+        .select(
+          "id, role, nama, kampus, jurusan, semester, ipk, penghasilan_ortu, daerah_asal, prestasi, created_at, updated_at"
+        )
+        .eq("id", user.id)
+        .maybeSingle(),
+      supabase
+        .from("scholarships")
+        .select(
+          "id, nama, penyelenggara, deskripsi, sumber_url, deadline, syarat, status, terakhir_diverifikasi, created_at, updated_at"
+        )
+        .eq("status", "published")
+        .order("deadline", { ascending: true, nullsFirst: false }),
+      supabase.from("documents").select("jenis").eq("user_id", user.id),
+    ]);
+
+  const profile: Profile | null = rawProfile
+    ? {
+        ...rawProfile,
+        ipk: rawProfile.ipk !== null ? Number(rawProfile.ipk) : null,
+        prestasi: Array.isArray(rawProfile.prestasi)
+          ? rawProfile.prestasi.map(String)
+          : [],
+      }
+    : null;
+
+  const scholarships = (rawScholarships ?? []) as Scholarship[];
+  const userDocTypes = new Set<DocType>(
+    (rawDocs ?? []).map((d) => d.jenis as DocType)
+  );
+
+  const recommendations = profile
+    ? await getScholarshipRecommendations({
+        profile,
+        scholarships,
+        userDocTypes,
+        topNForLlm: 4,
+      })
+    : [];
+
+  const eligibleMatches = recommendations.filter((r) => r.eligible);
+  const topRecommendations = eligibleMatches.slice(0, 4);
 
   const displayName = profile?.nama || user.email || "Mahasiswa";
   const initial = displayName.trim().charAt(0).toUpperCase() || "P";
@@ -145,7 +169,7 @@ async function DashboardContent() {
             </div>
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
               {isProfileComplete
-                ? "Profil Siap Dicocokkan"
+                ? `${eligibleMatches.length} Beasiswa Cocok Untukmu`
                 : "Lengkapi Profil Akademik"}
             </h1>
           </div>
@@ -217,14 +241,26 @@ async function DashboardContent() {
         </h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Link
-            href="/scholarships"
+            href="/scholarships?filter=recommended"
             className="group flex flex-col items-center justify-center gap-2.5 rounded-2xl border bg-card p-4 text-center shadow-2xs transition-all hover:border-orange-300 hover:shadow-sm"
           >
             <span className="flex size-11 items-center justify-center rounded-2xl bg-orange-50 text-orange-600 transition-transform group-hover:scale-105">
               <GraduationCap className="size-5" />
             </span>
             <span className="text-xs font-semibold sm:text-sm">
-              Katalog Beasiswa
+              Rekomendasi
+            </span>
+          </Link>
+
+          <Link
+            href="/documents"
+            className="group flex flex-col items-center justify-center gap-2.5 rounded-2xl border bg-card p-4 text-center shadow-2xs transition-all hover:border-orange-300 hover:shadow-sm"
+          >
+            <span className="flex size-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-700 transition-transform group-hover:scale-105">
+              <FileText className="size-5" />
+            </span>
+            <span className="text-xs font-semibold sm:text-sm">
+              Brankas Berkas
             </span>
           </Link>
 
@@ -241,41 +277,27 @@ async function DashboardContent() {
           </Link>
 
           <Link
-            href="/documents"
+            href="/approvals"
             className="group flex flex-col items-center justify-center gap-2.5 rounded-2xl border bg-card p-4 text-center shadow-2xs transition-all hover:border-orange-300 hover:shadow-sm"
           >
-            <span className="flex size-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-700 transition-transform group-hover:scale-105">
-              <FileText className="size-5" />
-            </span>
-            <span className="text-xs font-semibold sm:text-sm">
-              Brankas Berkas
-            </span>
-          </Link>
-
-          <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed bg-muted/40 p-4 text-center opacity-80">
-            <span className="flex size-11 items-center justify-center rounded-2xl bg-background text-muted-foreground">
+            <span className="flex size-11 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 transition-transform group-hover:scale-105">
               <Sparkles className="size-5" />
             </span>
-            <div className="space-y-0.5">
-              <p className="text-xs font-semibold sm:text-sm">
-                Kotak Persetujuan
-              </p>
-              <Badge variant="secondary" className="text-[10px]">
-                Tahap 5
-              </Badge>
-            </div>
-          </div>
+            <span className="text-xs font-semibold sm:text-sm">
+              Kotak Persetujuan
+            </span>
+          </Link>
         </div>
       </section>
 
-      {/* Upcoming Scholarships Preview */}
+      {/* Matched Recommendations Preview */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold tracking-tight sm:text-lg">
-            Tenggat Terdekat
+            Rekomendasi Beasiswa Untukmu
           </h2>
           <Link
-            href="/scholarships"
+            href="/scholarships?filter=recommended"
             className="inline-flex items-center gap-0.5 text-xs font-semibold text-orange-600 hover:underline sm:text-sm"
           >
             Lihat semua
@@ -283,51 +305,57 @@ async function DashboardContent() {
           </Link>
         </div>
 
-        {!upcomingScholarships || upcomingScholarships.length === 0 ? (
+        {topRecommendations.length === 0 ? (
           <Card className="rounded-2xl">
             <CardContent className="py-8 text-center text-sm text-muted-foreground">
-              Belum ada beasiswa yang diterbitkan. Admin dapat menambahkannya di
-              menu Admin.
+              {scholarships.length === 0
+                ? "Belum ada beasiswa yang diterbitkan."
+                : "Belum ada beasiswa yang memenuhi syarat profilmu saat ini. Periksa kelengkapan IPK, semester, atau daerah asal di Profil."}
             </CardContent>
           </Card>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
-            {upcomingScholarships.map((item) => {
+            {topRecommendations.map((match) => {
+              const item = match.scholarship;
               const syarat = normalizeSyarat(item.syarat);
               return (
                 <Link
                   key={item.id}
                   href={`/scholarships/${item.id}`}
-                  className="group block rounded-2xl border bg-card p-4 shadow-2xs transition-all hover:border-orange-300 hover:shadow-sm"
+                  className="group flex flex-col justify-between rounded-2xl border bg-card p-4 shadow-2xs transition-all hover:border-orange-300 hover:shadow-sm"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0 space-y-1">
-                      <p className="truncate text-sm font-bold group-hover:text-orange-600 sm:text-base">
-                        {item.nama}
-                      </p>
-                      <p className="truncate text-xs text-muted-foreground">
-                        {item.penyelenggara}
-                      </p>
+                  <div className="space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0 space-y-0.5">
+                        <p className="truncate text-sm font-bold group-hover:text-orange-600 sm:text-base">
+                          {item.nama}
+                        </p>
+                        <p className="truncate text-xs text-muted-foreground">
+                          {item.penyelenggara}
+                        </p>
+                      </div>
+                      <Badge className="shrink-0 bg-emerald-100 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100">
+                        {match.score}% Cocok
+                      </Badge>
                     </div>
-                    <Badge variant="secondary" className="shrink-0 text-[11px]">
-                      {formatTanggal(item.deadline)}
-                    </Badge>
+
+                    <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                      {match.alasanKecocokan}
+                    </p>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap gap-1.5">
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t pt-2.5">
+                    <Badge variant="secondary" className="text-[11px]">
+                      {formatTanggal(item.deadline)}
+                    </Badge>
                     {syarat.min_ipk !== undefined && (
                       <Badge variant="outline" className="text-[11px]">
                         Min. IPK {syarat.min_ipk.toFixed(2)}
                       </Badge>
                     )}
-                    {syarat.max_semester !== undefined && (
+                    {match.missingDocs.length > 0 && (
                       <Badge variant="outline" className="text-[11px]">
-                        Maks. Sem {syarat.max_semester}
-                      </Badge>
-                    )}
-                    {syarat.daerah && syarat.daerah.length > 0 && (
-                      <Badge variant="outline" className="text-[11px]">
-                        {syarat.daerah[0]}
+                        Kurang {match.missingDocs.length} berkas
                       </Badge>
                     )}
                   </div>
@@ -346,13 +374,16 @@ async function DashboardContent() {
         <div className="grid gap-3 sm:grid-cols-2">
           <Card className="rounded-2xl bg-gradient-to-br from-orange-50/80 to-card">
             <CardHeader className="pb-2">
-              <CardDescription>Beasiswa Aktif di Katalog</CardDescription>
+              <CardDescription>Beasiswa Cocok / Total Aktif</CardDescription>
               <CardTitle className="text-3xl font-bold">
-                {publishedCount ?? 0}
+                {eligibleMatches.length}{" "}
+                <span className="text-lg font-medium text-muted-foreground">
+                  / {scholarships.length}
+                </span>
               </CardTitle>
             </CardHeader>
             <CardContent className="text-xs text-muted-foreground">
-              Data terkurasi dengan tautan sumber resmi.
+              Disaring otomatis dari IPK, semester, daerah, dan berkasmu.
             </CardContent>
           </Card>
 

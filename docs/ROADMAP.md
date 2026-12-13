@@ -39,18 +39,18 @@ Tick items as they are completed.
 - [x] OCR + `status_verifikasi` (background job)
 
 ## Phase 4 — Matching
-- [ ] SQL function `match_scholarships` + vector index
-- [ ] Hard-filter logic from `syarat`
-- [ ] LLM-written `alasan_kecocokan` grounded in real values
-- [ ] Recommendations on dashboard and list
+- [ ] SQL function `match_scholarships` + vector index (skipped in MVP)
+- [x] Hard-filter logic from `syarat`
+- [x] LLM-written `alasan_kecocokan` grounded in real values
+- [x] Recommendations on dashboard and list
 
 ## Phase 5 — Agent core (human-in-the-loop)
-- [ ] `risk.ts` with all tools registered
-- [ ] `actions.ts`: createAction / decideAction / executeAction (idempotent)
-- [ ] `audit.ts` helper used everywhere
-- [ ] Inngest setup with `waitForEvent` approval workflow and 7-day timeout
-- [ ] Approvals inbox page + Realtime updates
-- [ ] Tests 1–6 from `docs/AGENT_WORKFLOWS.md` section 7
+- [x] `risk.ts` with all tools registered
+- [x] `actions.ts`: createAction / decideAction / executeAction (idempotent)
+- [x] `audit.ts` helper used everywhere
+- [ ] Inngest setup with `waitForEvent` approval workflow and 7-day timeout (skipped in MVP — DB status + Server Action)
+- [x] Approvals inbox page + Realtime updates
+- [x] Tests 1–6 from `docs/AGENT_WORKFLOWS.md` section 7
 
 ## Phase 6 — Application workspace
 - [ ] Create application from scholarship detail

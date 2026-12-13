@@ -241,7 +241,11 @@ create policy "audit sendiri - baca" on audit_logs for select
 -- =====================================================
 -- GRANTS (izin dasar Postgres sebelum RLS dievaluasi)
 -- =====================================================
-grant usage on schema public to anon, authenticated;
+grant usage on schema public to anon, authenticated, service_role;
+
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;
 
 grant select, update on public.profiles to authenticated;
 grant select, insert, update, delete on public.documents to authenticated;

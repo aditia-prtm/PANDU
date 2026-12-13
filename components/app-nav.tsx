@@ -6,6 +6,7 @@ import {
   FileText,
   GraduationCap,
   Home,
+  Inbox,
   LogOut,
   ShieldCheck,
   User,
@@ -17,19 +18,38 @@ import { Button } from "@/components/ui/button";
 interface AppNavProps {
   displayName: string;
   isAdmin: boolean;
+  pendingApprovalsCount?: number;
   signOutAction: () => Promise<void>;
 }
 
-export function AppNav({ displayName, isAdmin, signOutAction }: AppNavProps) {
+export function AppNav({
+  displayName,
+  isAdmin,
+  pendingApprovalsCount = 0,
+  signOutAction,
+}: AppNavProps) {
   const pathname = usePathname();
 
   const navItems = [
-    { href: "/dashboard", label: "Dasbor", icon: Home },
-    { href: "/scholarships", label: "Beasiswa", icon: GraduationCap },
-    { href: "/documents", label: "Berkas", icon: FileText },
-    { href: "/profile", label: "Profil", icon: User },
+    { href: "/dashboard", label: "Dasbor", icon: Home, badge: 0 },
+    { href: "/scholarships", label: "Beasiswa", icon: GraduationCap, badge: 0 },
+    { href: "/documents", label: "Berkas", icon: FileText, badge: 0 },
+    {
+      href: "/approvals",
+      label: "Persetujuan",
+      icon: Inbox,
+      badge: pendingApprovalsCount,
+    },
+    { href: "/profile", label: "Profil", icon: User, badge: 0 },
     ...(isAdmin
-      ? [{ href: "/admin/scholarships", label: "Admin", icon: ShieldCheck }]
+      ? [
+          {
+            href: "/admin/scholarships",
+            label: "Admin",
+            icon: ShieldCheck,
+            badge: 0,
+          },
+        ]
       : []),
   ];
 
@@ -70,6 +90,11 @@ export function AppNav({ displayName, isAdmin, signOutAction }: AppNavProps) {
                   >
                     <Icon className="size-4" />
                     <span>{item.label}</span>
+                    {item.badge > 0 && (
+                      <span className="rounded-full bg-orange-500 px-1.5 py-0.2 text-[10px] font-bold text-white">
+                        {item.badge}
+                      </span>
+                    )}
                   </Link>
                 );
               })}
@@ -116,7 +141,7 @@ export function AppNav({ displayName, isAdmin, signOutAction }: AppNavProps) {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex min-w-[68px] flex-col items-center justify-center gap-0.5 rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors",
+                "relative flex min-w-[58px] flex-col items-center justify-center gap-0.5 rounded-full px-2.5 py-1.5 text-[11px] font-medium transition-colors",
                 active
                   ? "bg-orange-50 text-orange-600"
                   : "text-muted-foreground hover:text-foreground"
@@ -124,6 +149,9 @@ export function AppNav({ displayName, isAdmin, signOutAction }: AppNavProps) {
             >
               <Icon className="size-4" />
               <span>{item.label}</span>
+              {item.badge > 0 && (
+                <span className="absolute top-1 right-2 size-2 rounded-full bg-orange-500" />
+              )}
             </Link>
           );
         })}

@@ -3,11 +3,16 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { ArrowRight, Calendar, GraduationCap, Search } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import {
+  getScholarshipRecommendations,
+  type MatchEvaluation,
+} from "@/lib/agent/matching";
 import { formatTanggal, normalizeSyarat } from "@/lib/format";
+import type { DocType, Profile, Scholarship } from "@/types/database";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
-type FilterKey = "all" | "national" | "regional" | "ipk3";
+type FilterKey = "all" | "recommended" | "national" | "regional" | "ipk3";
 
 interface ScholarshipsPageProps {
   searchParams: Promise<{ q?: string; filter?: string }>;
@@ -18,15 +23,22 @@ async function ScholarshipsList({ searchParams }: ScholarshipsPageProps) {
   const { q, filter: rawFilter } = await searchParams;
   const query = (q ?? "").trim();
   const activeFilter: FilterKey =
-    rawFilter === "national" || rawFilter === "regional" || rawFilter === "ipk3"
+    rawFilter === "recommended" ||
+    rawFilter === "national" ||
+    rawFilter === "regional" ||
+    rawFilter === "ipk3"
       ? rawFilter
       : "all";
 
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
   let dbQuery = supabase
     .from("scholarships")
     .select(
-      "id, nama, penyelenggara, deskripsi, deadline, syarat, terakhir_diverifikasi"
+      "id, nama, penyelenggara, deskripsi, sumber_url, deadline, syarat, status, terakhir_diverifikasi, created_at, updated_at"
     )
     .eq("status", "published")
     .order("deadline", { ascending: true, nullsFirst: false });
@@ -37,7 +49,22 @@ async function ScholarshipsList({ searchParams }: ScholarshipsPageProps) {
     );
   }
 
-  const { data: scholarships, error } = await dbQuery;
+  const [{ data: rawScholarships, error }, rawProfileRes, rawDocsRes] =
+    await Promise.all([
+      dbQuery,
+      user
+        ? supabase
+            .from("profiles")
+            .select(
+              "id, role, nama, kampus, jurusan, semester, ipk, penghasilan_ortu, daerah_asal, prestasi, created_at, updated_at"
+            )
+            .eq("id", user.id)
+            .maybeSingle()
+        : Promise.resolve({ data: null }),
+      user
+        ? supabase.from("documents").select("jenis").eq("user_id", user.id)
+        : Promise.resolve({ data: [] }),
+    ]);
 
   if (error) {
     return (
@@ -47,35 +74,79 @@ async function ScholarshipsList({ searchParams }: ScholarshipsPageProps) {
     );
   }
 
-  const allItems = (scholarships ?? []).map((item) => ({
-    ...item,
-    parsedSyarat: normalizeSyarat(item.syarat),
-  }));
+  const scholarships = (rawScholarships ?? []) as Scholarship[];
 
-  const nationalItems = allItems.filter(
-    (item) =>
-      !item.parsedSyarat.daerah || item.parsedSyarat.daerah.length === 0
+  const profile: Profile | null = rawProfileRes.data
+    ? {
+        ...rawProfileRes.data,
+        ipk:
+          rawProfileRes.data.ipk !== null
+            ? Number(rawProfileRes.data.ipk)
+            : null,
+        prestasi: Array.isArray(rawProfileRes.data.prestasi)
+          ? rawProfileRes.data.prestasi.map(String)
+          : [],
+      }
+    : null;
+
+  const userDocTypes = new Set<DocType>(
+    (rawDocsRes.data ?? []).map((d) => d.jenis as DocType)
   );
-  const regionalItems = allItems.filter(
-    (item) => item.parsedSyarat.daerah && item.parsedSyarat.daerah.length > 0
+
+  const evaluations = profile
+    ? await getScholarshipRecommendations({
+        profile,
+        scholarships,
+        userDocTypes,
+        topNForLlm: 6,
+      })
+    : [];
+
+  const evalMap = new Map<string, MatchEvaluation>(
+    evaluations.map((e) => [e.scholarship.id, e])
   );
-  const ipk3Items = allItems.filter(
-    (item) =>
-      item.parsedSyarat.min_ipk === undefined ||
-      item.parsedSyarat.min_ipk <= 3.0
-  );
+
+  const recommendedItems = evaluations
+    .filter((e) => e.eligible)
+    .map((e) => e.scholarship);
+
+  const nationalItems = scholarships.filter((item) => {
+    const s = normalizeSyarat(item.syarat);
+    return !s.daerah || s.daerah.length === 0;
+  });
+
+  const regionalItems = scholarships.filter((item) => {
+    const s = normalizeSyarat(item.syarat);
+    return Boolean(s.daerah && s.daerah.length > 0);
+  });
+
+  const ipk3Items = scholarships.filter((item) => {
+    const s = normalizeSyarat(item.syarat);
+    return s.min_ipk === undefined || s.min_ipk <= 3.0;
+  });
 
   const visibleItems =
-    activeFilter === "national"
-      ? nationalItems
-      : activeFilter === "regional"
-        ? regionalItems
-        : activeFilter === "ipk3"
-          ? ipk3Items
-          : allItems;
+    activeFilter === "recommended"
+      ? recommendedItems
+      : activeFilter === "national"
+        ? nationalItems
+        : activeFilter === "regional"
+          ? regionalItems
+          : activeFilter === "ipk3"
+            ? ipk3Items
+            : scholarships;
 
   const filterChips: Array<{ key: FilterKey; label: string; count: number }> = [
-    { key: "all", label: "Semua", count: allItems.length },
+    { key: "all", label: "Semua", count: scholarships.length },
+    ...(profile
+      ? [
+          {
+            key: "recommended" as const,
+            label: "Cocok Untukmu",
+            count: recommendedItems.length,
+          },
+        ]
+      : []),
     { key: "national", label: "Nasional", count: nationalItems.length },
     { key: "regional", label: "Daerah", count: regionalItems.length },
     { key: "ipk3", label: "IPK ≤ 3.00", count: ipk3Items.length },
@@ -99,8 +170,8 @@ async function ScholarshipsList({ searchParams }: ScholarshipsPageProps) {
               Katalog Beasiswa
             </h1>
             <p className="mt-1 text-sm text-zinc-800/80">
-              Temukan program aktif lengkap dengan syarat terstruktur dan sumber
-              resmi.
+              Temukan program aktif lengkap dengan skor kecocokan, syarat
+              terstruktur, dan sumber resmi.
             </p>
           </div>
           <span className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-white/90 text-orange-600 shadow-xs sm:flex">
@@ -178,13 +249,16 @@ async function ScholarshipsList({ searchParams }: ScholarshipsPageProps) {
           <CardContent className="py-12 text-center text-sm text-muted-foreground">
             {query
               ? `Tidak ada beasiswa yang cocok dengan "${query}".`
-              : "Belum ada beasiswa pada kategori ini."}
+              : activeFilter === "recommended"
+                ? "Belum ada beasiswa yang sesuai dengan profilmu. Lengkapi IPK, semester, dan daerah asal di halaman Profil."
+                : "Belum ada beasiswa pada kategori ini."}
           </CardContent>
         </Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {visibleItems.map((item) => {
-            const syarat = item.parsedSyarat;
+            const syarat = normalizeSyarat(item.syarat);
+            const match = evalMap.get(item.id);
             return (
               <Link
                 key={item.id}
@@ -201,17 +275,34 @@ async function ScholarshipsList({ searchParams }: ScholarshipsPageProps) {
                         {item.penyelenggara}
                       </p>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-orange-50 px-2.5 py-1 text-[11px] font-semibold text-orange-700">
-                      <Calendar className="size-3" />
-                      {formatTanggal(item.deadline)}
-                    </span>
+
+                    <div className="flex shrink-0 flex-col items-end gap-1">
+                      {match && match.eligible ? (
+                        <Badge className="bg-emerald-100 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100">
+                          {match.score}% Cocok
+                        </Badge>
+                      ) : match && !match.eligible ? (
+                        <Badge variant="outline" className="text-[11px]">
+                          Belum Sesuai
+                        </Badge>
+                      ) : null}
+
+                      <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-semibold text-orange-700">
+                        <Calendar className="size-3" />
+                        {formatTanggal(item.deadline)}
+                      </span>
+                    </div>
                   </div>
 
-                  {item.deskripsi && (
+                  {match ? (
+                    <p className="line-clamp-2 text-sm text-muted-foreground">
+                      {match.alasanKecocokan}
+                    </p>
+                  ) : item.deskripsi ? (
                     <p className="line-clamp-2 text-sm text-muted-foreground">
                       {item.deskripsi}
                     </p>
-                  )}
+                  ) : null}
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3">

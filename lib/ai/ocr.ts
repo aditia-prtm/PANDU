@@ -67,7 +67,7 @@ export async function summarizeExtractedText(
     };
   }
 
-  const snippet = cleaned.slice(0, 12000);
+  const snippet = cleaned.slice(0, 20000);
 
   try {
     const groq = getGroqProvider();
@@ -75,10 +75,10 @@ export async function summarizeExtractedText(
       generateText({
         model: groq(GROQ_TEXT_MODEL),
         temperature: 0.1,
-        maxOutputTokens: 2000,
+        maxOutputTokens: 3500,
         prompt: [
           `Rapikan dan rangkum seluruh informasi penting dari semua halaman hasil OCR dokumen jenis "${jenis}" berikut dalam bahasa Indonesia secara terstruktur dan lengkap.`,
-          "Sertakan semua bagian utama yang ada di dokumen (misalnya identitas, pendidikan/IPK, pengalaman, prestasi/sertifikat, keahlian) tanpa memotong halaman berikutnya.",
+          "Sertakan semua bagian utama yang ada di dokumen (misalnya identitas, pendidikan/IPK, pengalaman, prestasi/sertifikat, keahlian) hingga bagian paling akhir tanpa memotong bagian mana pun.",
           "Perbaiki salah ketik OCR yang jelas tanpa mengarang data baru. Jika teks acak/tidak terbaca sama sekali, awali jawaban dengan: TIDAK_TERBACA:",
           `Teks:\n${snippet}`,
         ].join("\n\n"),
@@ -90,13 +90,13 @@ export async function summarizeExtractedText(
       trimmed.length < 10 || trimmed.toUpperCase().startsWith("TIDAK_TERBACA");
 
     return {
-      hasil_ocr: trimmed || cleaned.slice(0, 6000),
+      hasil_ocr: trimmed || cleaned.slice(0, 10000),
       status_verifikasi: unreadable ? "belum" : "valid",
     };
   } catch {
     // Graceful fallback: keep extracted text so user still sees OCR output
     return {
-      hasil_ocr: cleaned.slice(0, 6000),
+      hasil_ocr: cleaned.slice(0, 10000),
       status_verifikasi: "valid",
     };
   }
