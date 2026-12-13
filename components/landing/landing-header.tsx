@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
   { href: "#cara-kerja", label: "Cara Kerja" },
+  { href: "#persiapan", label: "Persiapan" },
   { href: "#mulai", label: "Mulai" },
 ] as const;
 

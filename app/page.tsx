@@ -2,6 +2,7 @@ import { MotionProvider } from "@/components/landing/motion-provider";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { HeroSection } from "@/components/landing/hero-section";
 import { OverviewSection } from "@/components/landing/overview-section";
+import { ChecklistSection } from "@/components/landing/checklist-section";
 import { LandingFooter } from "@/components/landing/landing-footer";
 
 export default function HomePage() {
@@ -31,6 +32,7 @@ export default function HomePage() {
         <main id="main-content" className="flex-1 overflow-x-clip">
           <HeroSection />
           <OverviewSection />
+          <ChecklistSection />
         </main>
 
         <LandingFooter />
