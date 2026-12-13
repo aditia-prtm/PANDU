@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PanduMascot } from "@/components/pandu-mascot";
+
+export const metadata: Metadata = {
+  title: "Halaman Tidak Ditemukan",
+  description: "Tautan yang kamu buka tidak tersedia atau sudah dipindahkan.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function NotFound() {
   return (

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -13,6 +14,31 @@ import { Card, CardContent } from "@/components/ui/card";
 
 interface ScholarshipDetailPageProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: ScholarshipDetailPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("scholarships")
+    .select("nama, penyelenggara")
+    .eq("id", id)
+    .eq("status", "published")
+    .maybeSingle();
+
+  if (!data) {
+    return {
+      title: "Detail Beasiswa",
+      description: "Informasi lengkap syarat dan tenggat pendaftaran beasiswa.",
+    };
+  }
+
+  return {
+    title: data.nama,
+    description: `Detail syarat dan jadwal pendaftaran ${data.nama} oleh ${data.penyelenggara}.`,
+  };
 }
 
 async function ScholarshipDetail({ params }: ScholarshipDetailPageProps) {

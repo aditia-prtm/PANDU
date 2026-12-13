@@ -1,5 +1,12 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Pengajuan Beasiswa",
+  description:
+    "Pantau seluruh pengajuan beasiswa, progres daftar periksa, dan status pendaftaranmu.",
+};
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowRight, Calendar } from "lucide-react";

@@ -1,5 +1,12 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Edit Beasiswa",
+  description:
+    "Perbarui data beasiswa, syarat pendaftaran, dan jadwal penutupannya.",
+};
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft } from "lucide-react";

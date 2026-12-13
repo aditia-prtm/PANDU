@@ -1,5 +1,12 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Dasbor",
+  description:
+    "Ringkasan pengajuan beasiswa, kelengkapan berkas, dan persetujuan yang menunggu konfirmasimu.",
+};
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import {

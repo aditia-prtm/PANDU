@@ -1,5 +1,12 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Kelola Beasiswa",
+  description:
+    "Kelola daftar beasiswa, status publikasi, dan pemeliharaan sistem admin.",
+};
 import { connection } from "next/server";
 import { Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";

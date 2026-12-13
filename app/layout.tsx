@@ -9,9 +9,21 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Pandu: Asisten Beasiswa Mahasiswa Indonesia",
+  applicationName: "Pandu",
+  title: {
+    default: "Pandu: Asisten Beasiswa Mahasiswa Indonesia",
+    template: "%s | Pandu",
+  },
   description:
     "Pandu membantu mahasiswa Indonesia mencari beasiswa yang cocok, merapikan berkas, dan memantau jadwal pendaftaran.",
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "Pandu",
+    title: "Pandu: Asisten Beasiswa Mahasiswa Indonesia",
+    description:
+      "Pandu membantu mahasiswa Indonesia mencari beasiswa yang cocok, merapikan berkas, dan memantau jadwal pendaftaran.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

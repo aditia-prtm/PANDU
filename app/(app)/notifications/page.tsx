@@ -1,5 +1,12 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Notifikasi",
+  description:
+    "Pengingat tenggat beasiswa dan pembaruan penting terkait pengajuanmu.",
+};
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowRight, CalendarClock } from "lucide-react";

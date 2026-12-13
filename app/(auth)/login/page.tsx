@@ -1,7 +1,14 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthForm } from "@/components/auth-form";
 import { MotionProvider } from "@/components/landing/motion-provider";
+
+export const metadata: Metadata = {
+  title: "Masuk & Daftar",
+  description:
+    "Masuk atau buat akun Pandu untuk mencocokkan beasiswa dan menyiapkan berkas pendaftaranmu.",
+};
 
 interface LoginPageProps {
   searchParams: Promise<{ next?: string; error?: string }>;
