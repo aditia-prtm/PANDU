@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
+import { Eye, EyeOff } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { loginSchema, signupSchema } from "@/lib/validators/auth";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,7 @@ export function AuthForm({ nextPath = "/dashboard", initialError }: AuthFormProp
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(
     initialError ?? null
@@ -115,9 +117,9 @@ export function AuthForm({ nextPath = "/dashboard", initialError }: AuthFormProp
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full max-w-md"
+      className="w-full max-w-lg"
     >
-      <Card className="w-full rounded-3xl border-[#8FB4E3]/20 bg-[#16294A]/90 shadow-[0_20px_52px_rgba(2,6,14,0.45)] backdrop-blur-md">
+      <Card className="w-full rounded-3xl border-[#8FB4E3]/20 bg-[#16294A]/90 px-2 py-4 shadow-[0_20px_52px_rgba(2,6,14,0.45)] backdrop-blur-md sm:px-4 sm:py-6">
         <CardHeader className="space-y-1.5">
           <AnimatePresence mode="wait">
             <motion.div
@@ -193,7 +195,7 @@ export function AuthForm({ nextPath = "/dashboard", initialError }: AuthFormProp
                   transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="space-y-1.5 pb-1">
+                  <div className="space-y-1.5 px-0.5 pb-1">
                     <Label htmlFor="fullName">Nama Lengkap</Label>
                     <Input
                       id="fullName"
@@ -203,6 +205,7 @@ export function AuthForm({ nextPath = "/dashboard", initialError }: AuthFormProp
                       onChange={(e) => setFullName(e.target.value)}
                       required
                       autoComplete="name"
+                      className="h-11 rounded-xl px-3.5 text-base sm:text-sm"
                     />
                   </div>
                 </motion.div>
@@ -219,22 +222,43 @@ export function AuthForm({ nextPath = "/dashboard", initialError }: AuthFormProp
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoComplete="email"
+                className="h-11 rounded-xl px-3.5 text-base sm:text-sm"
               />
             </div>
 
             <div className="space-y-1.5">
               <Label htmlFor="password">Kata Sandi</Label>
-              <Input
-                id="password"
-                type="password"
-                placeholder="Minimal 6 karakter"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                autoComplete={
-                  mode === "login" ? "current-password" : "new-password"
-                }
-              />
+              <div className="relative">
+                <Input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Minimal 6 karakter"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  autoComplete={
+                    mode === "login" ? "current-password" : "new-password"
+                  }
+                  className="h-11 rounded-xl pl-3.5 pr-12 text-base sm:text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={
+                    showPassword
+                      ? "Sembunyikan kata sandi"
+                      : "Tampilkan kata sandi"
+                  }
+                  aria-pressed={showPassword}
+                  className="absolute inset-y-0 right-0 flex min-w-11 items-center justify-center rounded-r-xl text-[#8793A8] transition-colors hover:text-[#EEF1F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FB4E3]"
+                >
+                  {showPassword ? (
+                    <EyeOff className="size-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="size-4" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
             </div>
 
             <AnimatePresence>

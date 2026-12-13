@@ -1,9 +1,18 @@
+import type { Metadata } from "next";
 import { MotionProvider } from "@/components/landing/motion-provider";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { HeroSection } from "@/components/landing/hero-section";
 import { OverviewSection } from "@/components/landing/overview-section";
 import { ChecklistSection } from "@/components/landing/checklist-section";
 import { LandingFooter } from "@/components/landing/landing-footer";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Pandu: Cari & Urus Beasiswa Mahasiswa Indonesia",
+  },
+  description:
+    "Temukan beasiswa sesuai profil kuliahmu, rapikan berkas pendaftaran, dan pantau tenggat waktu dari satu tempat.",
+};
 
 export default function HomePage() {
   return (

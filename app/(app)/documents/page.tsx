@@ -1,5 +1,12 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+
+export const metadata: Metadata = {
+  title: "Brankas Berkas",
+  description:
+    "Unggah, kelola, dan periksa kelengkapan dokumen pendaftaran beasiswamu.",
+};
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/page-header";

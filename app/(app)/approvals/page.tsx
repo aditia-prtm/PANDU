@@ -1,5 +1,12 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+
+export const metadata: Metadata = {
+  title: "Kotak Persetujuan",
+  description:
+    "Tinjau dan setujui atau tolak usulan aksi penting dari agen sebelum dijalankan.",
+};
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/page-header";
