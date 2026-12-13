@@ -162,37 +162,37 @@ async function ScholarshipsList({ searchParams }: ScholarshipsPageProps) {
 
   return (
     <div className="space-y-5">
-      {/* Warm Header + Pill Search */}
-      <section className="rounded-3xl bg-gradient-to-br from-[#FFBE78]/75 via-[#FFD6AC]/70 to-orange-50 p-5 sm:p-7">
+      {/* Navy Header + Search */}
+      <section className="rounded-3xl border border-[#8FB4E3]/25 bg-gradient-to-br from-[#16294A] via-[#122340] to-[#0C1B33] p-5 sm:p-7">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#EEF1F6] sm:text-3xl">
               Katalog Beasiswa
             </h1>
-            <p className="mt-1 text-sm text-zinc-800/80">
+            <p className="mt-1 text-sm text-[#8793A8]">
               Temukan program aktif lengkap dengan skor kecocokan, syarat
               terstruktur, dan sumber resmi.
             </p>
           </div>
-          <span className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-white/90 text-orange-600 shadow-xs sm:flex">
+          <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-[#8FB4E3] text-[#0C1B33] sm:flex">
             <GraduationCap className="size-5" />
           </span>
         </div>
 
         <form
           method="GET"
-          className="mt-4 flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm"
+          className="mt-4 flex items-center gap-2 rounded-xl border border-[#8FB4E3]/25 bg-[#0C1B33]/90 px-4 py-2"
         >
           {activeFilter !== "all" && (
             <input type="hidden" name="filter" value={activeFilter} />
           )}
-          <Search className="size-4 shrink-0 text-muted-foreground" />
+          <Search className="size-4 shrink-0 text-[#8793A8]" />
           <input
             type="search"
             name="q"
             defaultValue={query}
             placeholder="Cari nama beasiswa atau penyelenggara..."
-            className="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+            className="w-full bg-transparent text-sm text-[#EEF1F6] outline-none placeholder:text-[#8793A8]"
           />
           {query && (
             <Link
@@ -200,14 +200,14 @@ async function ScholarshipsList({ searchParams }: ScholarshipsPageProps) {
                 `q=${encodeURIComponent(query)}`,
                 ""
               )}
-              className="shrink-0 text-xs font-medium text-muted-foreground hover:text-foreground"
+              className="shrink-0 text-xs font-medium text-[#8793A8] hover:text-[#EEF1F6]"
             >
               Reset
             </Link>
           )}
           <button
             type="submit"
-            className="shrink-0 rounded-full bg-zinc-900 px-3.5 py-1 text-xs font-medium text-white transition-colors hover:bg-zinc-800"
+            className="shrink-0 rounded-lg bg-[#8FB4E3] px-3.5 py-1.5 text-xs font-bold text-[#0C1B33] transition-colors hover:bg-[#A6C5EB]"
           >
             Cari
           </button>
@@ -222,18 +222,18 @@ async function ScholarshipsList({ searchParams }: ScholarshipsPageProps) {
             <Link
               key={chip.key}
               href={buildHref(chip.key)}
-              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-4 py-1.5 text-sm font-semibold transition-colors ${
                 active
-                  ? "border-zinc-900 bg-zinc-900 text-white"
-                  : "border-border bg-card text-foreground hover:bg-muted"
+                  ? "border-[#8FB4E3] bg-[#8FB4E3] text-[#0C1B33]"
+                  : "border-[#8FB4E3]/20 bg-[#16294A] text-[#EEF1F6] hover:border-[#8FB4E3]/50"
               }`}
             >
               <span>{chip.label}</span>
               <span
-                className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold ${
+                className={`rounded-md px-1.5 py-0.5 text-[11px] font-bold ${
                   active
-                    ? "bg-white/20 text-white"
-                    : "bg-muted text-muted-foreground"
+                    ? "bg-[#0C1B33]/15 text-[#0C1B33]"
+                    : "bg-[#0C1B33] text-[#8793A8]"
                 }`}
               >
                 {chip.count}
@@ -263,22 +263,22 @@ async function ScholarshipsList({ searchParams }: ScholarshipsPageProps) {
               <Link
                 key={item.id}
                 href={`/scholarships/${item.id}`}
-                className="group flex flex-col justify-between rounded-2xl border bg-card p-5 shadow-2xs transition-all hover:border-orange-300 hover:shadow-sm"
+                className="group flex flex-col justify-between rounded-2xl border border-[#8FB4E3]/20 bg-[#16294A] p-5 transition-colors hover:border-[#8FB4E3]/50 hover:bg-[#1A3158]"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 space-y-1">
-                      <h2 className="text-base font-bold leading-snug tracking-tight group-hover:text-orange-600 sm:text-lg">
+                      <h2 className="text-base font-bold leading-snug tracking-tight text-[#EEF1F6] group-hover:text-[#8FB4E3] sm:text-lg">
                         {item.nama}
                       </h2>
-                      <p className="text-xs font-medium text-muted-foreground sm:text-sm">
+                      <p className="text-xs font-medium text-[#8793A8] sm:text-sm">
                         {item.penyelenggara}
                       </p>
                     </div>
 
                     <div className="flex shrink-0 flex-col items-end gap-1">
                       {match && match.eligible ? (
-                        <Badge className="bg-emerald-100 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100">
+                        <Badge className="bg-[#8FB4E3] text-[11px] font-bold text-[#0C1B33] hover:bg-[#8FB4E3]">
                           {match.score}% Cocok
                         </Badge>
                       ) : match && !match.eligible ? (
@@ -287,7 +287,7 @@ async function ScholarshipsList({ searchParams }: ScholarshipsPageProps) {
                         </Badge>
                       ) : null}
 
-                      <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-semibold text-orange-700">
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-[#0C1B33] px-2.5 py-0.5 text-[11px] font-semibold text-[#8FB4E3]">
                         <Calendar className="size-3" />
                         {formatTanggal(item.deadline)}
                       </span>
@@ -325,7 +325,7 @@ async function ScholarshipsList({ searchParams }: ScholarshipsPageProps) {
                     )}
                   </div>
 
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-orange-600">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#8FB4E3]">
                     Detail
                     <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>

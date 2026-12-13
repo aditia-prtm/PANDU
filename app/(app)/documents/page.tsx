@@ -37,18 +37,18 @@ async function DocumentsContent() {
 export default function DocumentsPage() {
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl bg-gradient-to-br from-[#FFBE78]/75 via-[#FFD6AC]/70 to-orange-50 p-5 sm:p-7">
+      <section className="rounded-3xl border border-[#8FB4E3]/25 bg-gradient-to-br from-[#16294A] via-[#122340] to-[#0C1B33] p-5 sm:p-7">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#EEF1F6] sm:text-3xl">
               Brankas Berkas
             </h1>
-            <p className="mt-1 text-sm text-zinc-800/80">
+            <p className="mt-1 text-sm text-[#8793A8]">
               Simpan dokumen sekali di penyimpanan privat dan gunakan ulang
               untuk setiap pendaftaran beasiswa.
             </p>
           </div>
-          <span className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-white/90 text-orange-600 shadow-xs sm:flex">
+          <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-[#8FB4E3] text-[#0C1B33] sm:flex">
             <ShieldCheck className="size-5" />
           </span>
         </div>

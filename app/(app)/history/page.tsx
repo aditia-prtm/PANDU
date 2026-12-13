@@ -24,15 +24,15 @@ const ACTION_LABELS: Record<string, string> = {
 const ACTOR_BADGE: Record<string, { label: string; className: string }> = {
   agen: {
     label: "Agen",
-    className: "bg-orange-100 text-orange-800 hover:bg-orange-100",
+    className: "bg-[#8FB4E3]/20 text-[#8FB4E3] hover:bg-[#8FB4E3]/20",
   },
   user: {
     label: "User",
-    className: "bg-zinc-900 text-white hover:bg-zinc-900",
+    className: "bg-[#8FB4E3] text-[#0C1B33] hover:bg-[#8FB4E3]",
   },
   admin: {
     label: "Admin",
-    className: "bg-blue-100 text-blue-800 hover:bg-blue-100",
+    className: "bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/20",
   },
 };
 
@@ -143,18 +143,18 @@ async function HistoryContent() {
 export default function HistoryPage() {
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl bg-gradient-to-br from-[#FFBE78]/75 via-[#FFD6AC]/70 to-orange-50 p-5 sm:p-7">
+      <section className="rounded-3xl border border-[#8FB4E3]/25 bg-gradient-to-br from-[#16294A] via-[#122340] to-[#0C1B33] p-5 sm:p-7">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#EEF1F6] sm:text-3xl">
               Riwayat & Audit Log
             </h1>
-            <p className="mt-1 text-sm text-zinc-800/80">
+            <p className="mt-1 text-sm text-[#8793A8]">
               Catatan transparan setiap tindakan agen, keputusanmu, dan status
               pengajuan.
             </p>
           </div>
-          <span className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-white/90 text-orange-600 shadow-xs sm:flex">
+          <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-[#8FB4E3] text-[#0C1B33] sm:flex">
             <History className="size-5" />
           </span>
         </div>

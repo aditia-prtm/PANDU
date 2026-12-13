@@ -15,27 +15,27 @@ const APP_STATUS_META: Record<
 > = {
   draft: {
     label: "Draf",
-    className: "bg-zinc-100 text-zinc-800 hover:bg-zinc-100",
+    className: "bg-[#0C1B33] text-[#8793A8] hover:bg-[#0C1B33]",
   },
   siap: {
     label: "Siap Difinalisasi",
-    className: "bg-blue-100 text-blue-800 hover:bg-blue-100",
+    className: "bg-[#8FB4E3]/20 text-[#8FB4E3] hover:bg-[#8FB4E3]/20",
   },
   menunggu_persetujuan: {
     label: "Menunggu Persetujuan / Paket Siap",
-    className: "bg-amber-100 text-amber-800 hover:bg-amber-100",
+    className: "bg-amber-500/20 text-amber-300 hover:bg-amber-500/20",
   },
   terkirim: {
     label: "Terkirim",
-    className: "bg-emerald-100 text-emerald-800 hover:bg-emerald-100",
+    className: "bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/20",
   },
   diterima: {
     label: "Diterima",
-    className: "bg-emerald-600 text-white hover:bg-emerald-600",
+    className: "bg-emerald-500 text-[#0C1B33] hover:bg-emerald-500",
   },
   ditolak: {
     label: "Ditolak",
-    className: "bg-red-100 text-red-800 hover:bg-red-100",
+    className: "bg-rose-500/20 text-rose-300 hover:bg-rose-500/20",
   },
 };
 
@@ -91,12 +91,12 @@ async function ApplicationsList() {
           <Link
             key={app.id}
             href={`/applications/${app.id}`}
-            className="group flex flex-col justify-between rounded-2xl border bg-card p-5 shadow-2xs transition-all hover:border-orange-300 hover:shadow-sm"
+            className="group flex flex-col justify-between rounded-2xl border border-[#8FB4E3]/20 bg-[#16294A] p-5 transition-colors hover:border-[#8FB4E3]/50 hover:bg-[#1A3158]"
           >
             <div className="space-y-2.5">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 space-y-1">
-                  <h2 className="truncate text-base font-bold group-hover:text-orange-600 sm:text-lg">
+                  <h2 className="truncate text-base font-bold text-[#EEF1F6] group-hover:text-[#8FB4E3] sm:text-lg">
                     {scholarship?.nama ?? "Beasiswa"}
                   </h2>
                   <p className="truncate text-xs text-muted-foreground sm:text-sm">
@@ -111,7 +111,7 @@ async function ApplicationsList() {
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-semibold text-orange-700">
+                <span className="inline-flex items-center gap-1 rounded-lg bg-[#0C1B33] px-2.5 py-0.5 text-[11px] font-semibold text-[#8FB4E3]">
                   <Calendar className="size-3" />
                   {formatTanggal(scholarship?.deadline ?? null)}
                 </span>
@@ -127,7 +127,7 @@ async function ApplicationsList() {
                 )}
               </div>
 
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-orange-600">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#8FB4E3]">
                 Buka Workspace
                 <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
@@ -142,18 +142,18 @@ async function ApplicationsList() {
 export default function ApplicationsPage() {
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl bg-gradient-to-br from-[#FFBE78]/75 via-[#FFD6AC]/70 to-orange-50 p-5 sm:p-7">
+      <section className="rounded-3xl border border-[#8FB4E3]/25 bg-gradient-to-br from-[#16294A] via-[#122340] to-[#0C1B33] p-5 sm:p-7">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#EEF1F6] sm:text-3xl">
               Pengajuan Beasiswa
             </h1>
-            <p className="mt-1 text-sm text-zinc-800/80">
+            <p className="mt-1 text-sm text-[#8793A8]">
               Kelola checklist berkas, draf esai, dan paket pengiriman untuk
               setiap beasiswa yang kamu lamar.
             </p>
           </div>
-          <span className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-white/90 text-orange-600 shadow-xs sm:flex">
+          <span className="hidden size-10 shrink-0 items-center justify-center rounded-xl bg-[#8FB4E3] text-[#0C1B33] sm:flex">
             <Briefcase className="size-5" />
           </span>
         </div>

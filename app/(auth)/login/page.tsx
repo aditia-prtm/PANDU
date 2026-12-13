@@ -20,22 +20,22 @@ async function LoginContent({ searchParams }: LoginPageProps) {
 
 export default function LoginPage({ searchParams }: LoginPageProps) {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-orange-50/70 via-background to-background px-4 py-12">
+    <main className="pandu-canvas flex min-h-screen flex-col items-center justify-center px-4 py-12 text-[#EEF1F6]">
       <div className="mb-6 flex flex-col items-center text-center">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-2xl font-bold tracking-tight"
+          className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight text-[#EEF1F6]"
         >
-          <span className="flex size-9 items-center justify-center rounded-xl bg-orange-500 text-base font-bold text-white shadow-xs">
+          <span className="flex size-9 items-center justify-center rounded-xl bg-[#8FB4E3] text-base font-extrabold text-[#0C1B33]">
             P
           </span>
           <span>Pandu</span>
         </Link>
-        <p className="mt-1.5 text-sm text-muted-foreground">
-          Asisten Beasiswa Cerdas
+        <p className="mt-1.5 text-sm text-[#8793A8]">
+          Asisten Persiapan Beasiswa
         </p>
       </div>
-      <Suspense fallback={<div className="h-96 w-full max-w-md rounded-xl border bg-card" />}>
+      <Suspense fallback={<div className="h-96 w-full max-w-md rounded-2xl border border-[#8FB4E3]/20 bg-[#16294A]" />}>
         <LoginContent searchParams={searchParams} />
       </Suspense>
     </main>

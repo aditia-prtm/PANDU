@@ -28,23 +28,23 @@ const STATUS_META: Record<
 > = {
   pending: {
     label: "Menunggu Persetujuan",
-    className: "bg-amber-100 text-amber-800 hover:bg-amber-100",
+    className: "bg-amber-500/20 text-amber-300 hover:bg-amber-500/20",
   },
   approved: {
     label: "Disetujui",
-    className: "bg-blue-100 text-blue-800 hover:bg-blue-100",
+    className: "bg-[#8FB4E3]/20 text-[#8FB4E3] hover:bg-[#8FB4E3]/20",
   },
   executed: {
     label: "Selesai Dijalankan",
-    className: "bg-emerald-100 text-emerald-800 hover:bg-emerald-100",
+    className: "bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/20",
   },
   rejected: {
     label: "Ditolak",
-    className: "bg-zinc-100 text-zinc-700 hover:bg-zinc-100",
+    className: "bg-[#0C1B33] text-[#8793A8] hover:bg-[#0C1B33]",
   },
   failed: {
     label: "Gagal",
-    className: "bg-red-100 text-red-800 hover:bg-red-100",
+    className: "bg-rose-500/20 text-rose-300 hover:bg-rose-500/20",
   },
 };
 
@@ -114,7 +114,7 @@ export function ApprovalsInbox({ userId, actions }: ApprovalsInboxProps) {
           role={feedback.ok ? "status" : "alert"}
           className={`rounded-2xl border px-4 py-3 text-sm ${
             feedback.ok
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
+              ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-300"
               : "border-destructive/30 bg-destructive/10 text-destructive"
           }`}
         >
@@ -149,20 +149,20 @@ export function ApprovalsInbox({ userId, actions }: ApprovalsInboxProps) {
               return (
                 <Card
                   key={action.id}
-                  className="rounded-2xl border-orange-300/80 bg-gradient-to-br from-orange-50/50 to-card"
+                  className="rounded-2xl border-[#8FB4E3]/35 bg-[#16294A]"
                 >
                   <CardContent className="space-y-4 pt-5">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                       <div className="flex items-start gap-3">
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-700">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#8FB4E3]/20 text-[#8FB4E3]">
                           <ShieldAlert className="size-5" />
                         </span>
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="text-base font-bold">
+                            <h3 className="text-base font-bold text-[#EEF1F6]">
                               {getToolLabel(action.tipe_aksi)}
                             </h3>
-                            <Badge className="bg-red-100 text-red-800 hover:bg-red-100">
+                            <Badge className="bg-rose-500/20 text-rose-300 hover:bg-rose-500/20">
                               Risiko Tinggi
                             </Badge>
                           </div>
@@ -212,7 +212,7 @@ export function ApprovalsInbox({ userId, actions }: ApprovalsInboxProps) {
                       <Button
                         type="button"
                         size="sm"
-                        className="rounded-full bg-zinc-900 text-white hover:bg-zinc-800"
+                        className="rounded-xl bg-[#8FB4E3] font-bold text-[#0C1B33] hover:bg-[#A6C5EB]"
                         disabled={isBusy}
                         onClick={() => handleDecision(action.id, "approved")}
                       >
